@@ -11,6 +11,7 @@ export const webinarPage = {
   lead: `${webinar.durationMin} minutes pour voir Amnay détecter, lire et noter un dossier marocain réel, puis rédiger une section de mémoire. Questions en direct.`,
   nextLabel: "Prochaine session",
   liveLabel: "Live",
+  countdown: { days: "jours", hours: "heures", minutes: "min", seconds: "s", started: "C'est en direct !" },
   dateTbd: "Date à annoncer",
   dateTbdNote: "Inscrivez-vous : nous vous envoyons la date dès qu'elle est fixée.",
   durationLabel: `${webinar.durationMin} min · en ligne · gratuit`,

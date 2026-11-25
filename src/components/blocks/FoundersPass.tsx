@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
-import { Emblem } from "@/components/brand/Logo";
+import { Pictogram } from "@/components/brand/Logo";
 import { useLoop } from "@/components/fx/hooks";
 import { Magnetic } from "@/components/fx/Magnetic";
+import { TiltCard } from "@/components/fx/TiltCard";
 import { AppLink } from "@/components/shared/AppLink";
 import { SceneImage } from "@/components/shared/Mascot";
 import { SectionHeader, type SectionHeading } from "@/components/shared/SectionHeader";
-import type { ImageAsset } from "@/config/images";
+import { mascotsOnLight, type ImageAsset } from "@/config/images";
 import { founders } from "@/config/site";
 import { foundersPassCopy as copy } from "@/content/blocks";
 import { fill } from "@/lib/format";
@@ -53,10 +54,11 @@ export function FoundersPass({ heading, cta, flush, scene }: FoundersPassProps) 
 
   return (
     <section
-      className={cn("relative overflow-hidden", flush ? "pb-24 lg:pb-32" : "py-28 lg:py-36")}
+      className={cn("relative overflow-hidden", flush ? "pb-24 lg:pb-32" : "py-24 lg:py-32")}
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-        {heading && scene ? (
+        {/* scene art is navy: light surfaces show the heading alone until it is redrawn */}
+        {heading && scene && mascotsOnLight ? (
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <SectionHeader {...heading} />
@@ -73,86 +75,74 @@ export function FoundersPass({ heading, cta, flush, scene }: FoundersPassProps) 
         )}
 
         <div ref={ref} data-run={run} className={cn("relative", heading && "mt-16")}>
-          <div
-            aria-hidden
-            className="absolute inset-x-[10%] -inset-y-6 rounded-full bg-primary/20 blur-[100px]"
-          />
-
-          {/* the pass */}
-          <div className="relative grid overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,oklch(0.24_0.06_252),oklch(0.17_0.035_258)_55%,oklch(0.21_0.05_245))] shadow-[0_40px_100px_-40px_oklch(0.681_0.147_238.6/0.8)] ring-1 ring-primary/30 lg:grid-cols-[1fr_320px]">
-            <div
-              aria-hidden
-              className="grid-fade pointer-events-none absolute inset-0 opacity-50"
-            />
-
-            {/* main */}
-            <div className="relative p-7 sm:p-10">
-              <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-[0.2em] text-muted-foreground">
-                <span>{copy.passLabel}</span>
-                <span className="text-primary">
-                  {copy.serialPrefix} {serial}
-                </span>
-              </div>
-
-              <p className="mt-8 font-display text-[clamp(36px,5vw,64px)] leading-none font-bold tracking-[-0.03em] text-foreground">
-                {copy.discount}
-              </p>
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-                {copy.conditions.map((t) => (
-                  <li key={t} className="flex items-center gap-1.5">
-                    <Check className="size-4 text-primary" aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10 grid gap-8 sm:grid-cols-[auto_1fr] sm:items-end">
-                <div>
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
-                    {copy.countdownLabel}
-                  </p>
-                  <div className="mt-3 flex gap-2 sm:gap-3" aria-live="off">
-                    <Segment value={left?.days} digits={3} label={copy.units.days} />
-                    <Segment value={left?.hours} digits={2} label={copy.units.hours} />
-                    <Segment value={left?.minutes} digits={2} label={copy.units.minutes} />
-                  </div>
+          {/* the pass: CSS 3D tilt toward the pointer (sway on touch), no WebGL */}
+          <TiltCard>
+            <div className="relative grid overflow-hidden rounded-xl border border-border bg-card shadow-elevated lg:grid-cols-[1fr_320px]">
+              {/* main */}
+              <div className="relative p-7 sm:p-10">
+                <div className="type-label flex flex-wrap items-center justify-between gap-3 tracking-[0.08em] text-muted-foreground uppercase">
+                  <span>{copy.passLabel}</span>
+                  <span className="text-accent-ink">
+                    {copy.serialPrefix} {serial}
+                  </span>
                 </div>
-                <PlacesBar />
+
+                <p className="mt-8 text-[40px] leading-[48px] md:text-[48px] md:leading-[56px] font-bold text-foreground">
+                  {copy.discount}
+                </p>
+                <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                  {copy.conditions.map((t) => (
+                    <li key={t} className="flex items-center gap-1.5">
+                      <Check className="size-4 text-primary" aria-hidden />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-10 grid gap-8 sm:grid-cols-[auto_1fr] sm:items-end">
+                  <div>
+                    <p className="type-label tracking-[0.08em] text-muted-foreground uppercase">
+                      {copy.countdownLabel}
+                    </p>
+                    <div className="mt-3 flex gap-2 sm:gap-3" aria-live="off">
+                      <Segment value={left?.days} digits={3} label={copy.units.days} />
+                      <Segment value={left?.hours} digits={2} label={copy.units.hours} />
+                      <Segment value={left?.minutes} digits={2} label={copy.units.minutes} />
+                    </div>
+                  </div>
+                  <PlacesBar />
+                </div>
               </div>
-            </div>
 
-            {/* stub, separated by a perforated edge */}
-            <div className="relative flex flex-col items-center justify-center gap-6 border-t border-dashed border-primary/30 p-8 lg:border-t-0 lg:border-s">
-              {/* notches */}
-              <span
-                aria-hidden
-                className="absolute -top-4 -start-4 hidden size-8 rounded-full bg-background lg:block"
-              />
-              <span
-                aria-hidden
-                className="absolute -bottom-4 -start-4 hidden size-8 rounded-full bg-background lg:block"
-              />
-
-              <div className="relative size-36 overflow-hidden rounded-full bg-navy/60 p-6 ring-1 ring-primary/30">
-                <Emblem alt="" aria-hidden className="size-full object-contain" />
-                {/* hologram shimmer */}
+              {/* stub, separated by a perforated edge */}
+              <div className="section-sable relative flex flex-col items-center justify-center gap-6 border-t-2 border-dashed border-border-strong p-8 lg:border-t-0 lg:border-s-2">
+                {/* notches */}
                 <span
                   aria-hidden
-                  className="animate-shimmer motion-hide absolute inset-y-[-30%] left-0 w-1/2 bg-[linear-gradient(90deg,transparent,oklch(0.85_0.12_200/0.45),oklch(0.85_0.12_320/0.35),transparent)] mix-blend-screen"
+                  className="absolute -top-4 -start-4 hidden size-8 rounded-full border border-border bg-[var(--page)] lg:block"
                 />
+                <span
+                  aria-hidden
+                  className="absolute -bottom-4 -start-4 hidden size-8 rounded-full border border-border bg-[var(--page)] lg:block"
+                />
+
+                {/* brand pictogram, used as provided: no shimmer or effect */}
+                <span className="flex size-36 items-center justify-center rounded-full border border-border bg-card">
+                  <Pictogram alt="" aria-hidden size={72} clearSpace={false} />
+                </span>
+                <Magnetic>
+                  <AppLink
+                    href={cta.href}
+                    data-cta="founders"
+                    onClick={() => pushDataLayer("cta_click", { cta: "founders" })}
+                    className="type-label inline-flex h-12 items-center rounded-lg bg-primary px-6 whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90"
+                  >
+                    {cta.label}
+                  </AppLink>
+                </Magnetic>
               </div>
-              <Magnetic>
-                <AppLink
-                  href={cta.href}
-                  data-cta="founders"
-                  onClick={() => pushDataLayer("cta_click", { cta: "founders" })}
-                  className="btn-shine inline-flex h-12 items-center rounded-full bg-foreground px-6 text-sm font-semibold whitespace-nowrap text-background transition-transform hover:scale-[1.02]"
-                >
-                  {cta.label}
-                </AppLink>
-              </Magnetic>
             </div>
-          </div>
+          </TiltCard>
         </div>
       </div>
     </section>
@@ -176,9 +166,9 @@ function Segment({
         {text.split("").map((d, i) => (
           <span
             key={i}
-            className="relative flex h-12 w-8 items-center sm:h-14 sm:w-10 justify-center overflow-hidden rounded-lg bg-background/70 font-mono text-2xl font-semibold text-foreground ring-1 sm:text-3xl ring-border"
+            className="relative flex h-12 w-8 items-center justify-center overflow-hidden rounded-lg bg-secondary text-2xl font-bold text-foreground ring-1 ring-border sm:h-14 sm:w-10 sm:text-3xl"
           >
-            <span aria-hidden className="absolute inset-x-0 top-1/2 h-px bg-border/80" />
+            <span aria-hidden className="absolute inset-x-0 top-1/2 h-px bg-card/80" />
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={d}
@@ -193,9 +183,7 @@ function Segment({
           </span>
         ))}
       </div>
-      <p className="mt-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-        {label}
-      </p>
+      <p className="type-meta mt-2 tracking-wider text-muted-foreground uppercase">{label}</p>
     </div>
   );
 }
@@ -206,7 +194,7 @@ function PlacesBar() {
   const label = fill(copy.placesLabel, { n: founders.placesLeft, total: founders.placesTotal });
   return (
     <div>
-      <p className="font-mono text-xs text-foreground">{label}</p>
+      <p className="text-sm font-bold text-foreground">{label}</p>
       <div
         className="mt-3 grid grid-cols-[repeat(25,minmax(0,1fr))] gap-1 sm:grid-cols-[repeat(50,minmax(0,1fr))]"
         role="meter"
@@ -218,12 +206,7 @@ function PlacesBar() {
         {Array.from({ length: founders.placesTotal }).map((_, i) => (
           <motion.span
             key={i}
-            className={cn(
-              "h-5 rounded-[3px]",
-              i < taken
-                ? "bg-gradient-to-t from-primary to-primary-glow shadow-[0_0_8px_oklch(0.681_0.147_238.6/0.6)]"
-                : "bg-foreground/10",
-            )}
+            className={cn("h-5 rounded-[3px]", i < taken ? "bg-primary" : "bg-border")}
             initial={reduce ? false : { opacity: 0, scaleY: 0.3 }}
             whileInView={{ opacity: 1, scaleY: 1 }}
             viewport={{ once: true }}

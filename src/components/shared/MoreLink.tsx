@@ -16,11 +16,12 @@ export function MoreLink({
     <AppLink
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-primary uppercase transition-colors hover:text-primary-glow",
+        /* text-accent-ink: bleu franc on light and brume, bleu clair on dark */
+        "group type-label inline-flex min-h-11 items-center gap-2 tracking-[0.06em] text-accent-ink uppercase",
         className,
       )}
     >
-      <span className="border-b border-primary/40 pb-0.5 group-hover:border-primary-glow">
+      <span className="border-b-2 border-current/40 pb-0.5 group-hover:border-current">
         {label}
       </span>
       <ArrowRight

@@ -20,13 +20,7 @@ export function CostComparator({ heading }: { heading: SectionHeading }) {
   const savings = Math.max(0, (today - amnay) * 12);
 
   return (
-    <section className="relative overflow-hidden py-28 lg:py-36">
-      {/* full-bleed band of light */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-navy/70 to-transparent"
-      />
-      <div aria-hidden className="grid-fade pointer-events-none absolute inset-0 opacity-60" />
+    <section className="section-sable relative overflow-hidden py-28 lg:py-36">
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
         <SectionHeader {...heading} />
@@ -35,22 +29,22 @@ export function CostComparator({ heading }: { heading: SectionHeading }) {
         <div className="mt-16 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
           <div className="text-center md:text-end">
             <p className="section-label text-muted-foreground">{copy.today}</p>
-            <p className="mt-3 font-display text-[clamp(52px,9vw,128px)] leading-none font-bold tracking-[-0.04em] text-foreground">
+            <p className="mt-3 text-[40px] leading-[48px] md:text-[48px] md:leading-[56px] font-bold text-foreground">
               <Ticker value={today} duration={0.6} />
             </p>
-            <p className="mt-2 font-mono text-sm text-muted-foreground">{copy.perMonth}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{copy.perMonth}</p>
           </div>
           <div className="flex items-center justify-center">
-            <span className="border-light flex size-16 items-center justify-center rounded-full bg-background font-mono text-sm text-primary">
+            <span className="flex size-16 items-center justify-center rounded-full border border-border bg-card text-sm font-bold text-foreground">
               VS
             </span>
           </div>
           <div className="text-center md:text-start">
             <p className="section-label">{copy.amnay}</p>
-            <p className="mt-3 font-display text-[clamp(52px,9vw,128px)] leading-none font-bold tracking-[-0.04em] text-gradient-blue">
+            <p className="mt-3 text-[40px] leading-[48px] md:text-[48px] md:leading-[56px] font-bold text-primary">
               <Ticker value={amnay} />
             </p>
-            <p className="mt-2 font-mono text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               {copy.perMonth} · {copy.amnayNote}
             </p>
           </div>
@@ -59,7 +53,7 @@ export function CostComparator({ heading }: { heading: SectionHeading }) {
         {/* controls */}
         <div className="mx-auto mt-16 max-w-3xl">
           <div
-            className="mx-auto flex w-fit rounded-full border border-border bg-background/60 p-1"
+            className="mx-auto flex w-fit rounded-lg border border-border bg-card p-1"
             role="group"
             aria-label={`${copy.modes.charged} / ${copy.modes.consultant}`}
           >
@@ -70,7 +64,7 @@ export function CostComparator({ heading }: { heading: SectionHeading }) {
                 aria-pressed={mode === m}
                 onClick={() => setMode(m)}
                 className={cn(
-                  "relative rounded-full px-5 py-2 text-sm transition-colors",
+                  "type-label relative min-h-11 rounded-md px-5 py-2 transition-colors",
                   mode === m
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -79,7 +73,7 @@ export function CostComparator({ heading }: { heading: SectionHeading }) {
                 {mode === m && (
                   <motion.span
                     layoutId="cmp-mode"
-                    className="absolute inset-0 rounded-full bg-primary"
+                    className="absolute inset-0 rounded-md bg-primary"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -126,10 +120,10 @@ export function CostComparator({ heading }: { heading: SectionHeading }) {
 
         {/* giant savings */}
         <div className="mt-20 text-center">
-          <p className="font-display text-[clamp(56px,12vw,176px)] leading-none font-bold tracking-[-0.05em] text-gradient-blue drop-shadow-[0_0_60px_oklch(0.681_0.147_238.6/0.35)]">
+          <p className="text-[40px] leading-[48px] md:text-[48px] md:leading-[56px] font-bold text-primary">
             <Ticker value={savings} duration={0.8} />
           </p>
-          <p className="mt-4 font-mono text-sm tracking-[0.14em] text-foreground uppercase">
+          <p className="type-label mt-4 tracking-[0.08em] text-foreground uppercase">
             {copy.savingsLabel}
           </p>
         </div>
@@ -163,14 +157,14 @@ function Range({
         <label htmlFor={id} className="text-sm text-muted-foreground">
           {label}
         </label>
-        <output htmlFor={id} className="font-mono text-lg font-semibold text-foreground">
+        <output htmlFor={id} className="text-lg font-bold text-foreground">
           {format(value)}
         </output>
       </div>
       <input
         id={id}
         type="range"
-        className="range-glow mt-3"
+        className="range-brand mt-3"
         min={min}
         max={max}
         step={step}
@@ -178,7 +172,7 @@ function Range({
         onChange={(e) => onChange(Number(e.target.value))}
         style={{ ["--p" as string]: `${pct}%` }}
       />
-      <div className="flex justify-between font-mono text-[11px] text-muted-foreground/70">
+      <div className="flex justify-between text-xs text-muted-foreground">
         <span>{format(min)}</span>
         <span>{format(max)}</span>
       </div>

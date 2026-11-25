@@ -16,6 +16,16 @@ export const foundersHero = {
   lead: `Les ${founders.placesTotal} premières entreprises paient ${pct} de moins sur l'annuel, prix bloqué ${founders.priceLockYears} ans. En échange, elles nous aident à faire le meilleur outil d'appels d'offres du Maroc.`,
 };
 
+export const foundersSeats = {
+  index: "00",
+  label: "Places",
+  title: `${founders.placesLeft} places sur ${founders.placesTotal}, et la prochaine est pour vous`,
+  highlight: [`${founders.placesLeft}`, "pour", "vous"],
+  legend: { free: "Disponible", taken: "Réservée", yours: "Votre place" },
+  seatPrefix: "N°",
+  note: "Chaque place correspond à une entreprise. Le compteur se met à jour à chaque activation.",
+};
+
 export const foundersConditions = {
   index: "01",
   label: "Conditions",
@@ -35,6 +45,7 @@ export const foundersConditions = {
       body: "Vos retours orientent les prochaines fonctionnalités.",
     },
   ],
+  getLabel: "Vous obtenez",
   giveLabel: "En échange",
   give: [
     { title: "Un témoignage", body: "Quelques lignes, publiées avec votre accord." },
@@ -55,6 +66,7 @@ export const foundersPrices = {
   perMonthLabel: "soit {n} MAD HT/mois",
   savingLabel: "Économie : {n} MAD HT/an",
   lockedLabel: "bloqué {n} ans",
+  cutLabel: "−{p}",
 };
 
 export const foundersSteps = {

@@ -37,7 +37,8 @@ export function Spotlight({ children, className, size = 520, active }: Spotlight
           style={{
             width: size,
             height: size,
-            background: "radial-gradient(circle, oklch(0.681 0.147 238.6 / 0.16), transparent 65%)",
+            // calm, tone-on-tone sable tint (no coloured glow)
+            background: "radial-gradient(circle, color-mix(in srgb, var(--secondary) 60%, transparent), transparent 65%)",
           }}
         />
       )}

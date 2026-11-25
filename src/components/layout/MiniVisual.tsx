@@ -9,7 +9,7 @@ export function MiniVisual({ visual, className }: { visual: MenuVisual; classNam
     <span
       aria-hidden
       className={cn(
-        "relative flex h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-border bg-[oklch(0.18_0.034_257)] p-2 transition-colors group-hover:border-primary/50",
+        "relative flex h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-border bg-card p-2 transition-colors group-hover:border-primary/50",
         className,
       )}
     >
@@ -44,10 +44,8 @@ function renderVisual(visual: MenuVisual) {
             <span
               key={i}
               className={cn(
-                "absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full ring-2 ring-[oklch(0.18_0.034_257)]",
-                i === 2
-                  ? "bg-primary-glow shadow-[0_0_8px_oklch(0.741_0.138_234.8)]"
-                  : "bg-primary/50",
+                "absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full ring-2 ring-card",
+                i === 2 ? "bg-primary" : "bg-primary/50",
               )}
               style={{ left: `${4 + i * 21}%` }}
             />
@@ -77,16 +75,16 @@ function renderVisual(visual: MenuVisual) {
             <path
               d="M2 32 C 12 18, 20 26, 30 14 S 50 8, 62 4"
               fill="none"
-              stroke="oklch(0.741 0.138 234.8 / 0.8)"
+              className="stroke-primary"
               strokeWidth="1.5"
             />
             <path
               d="M2 38 C 14 28, 24 34, 34 24 S 52 18, 62 14"
               fill="none"
-              stroke="oklch(0.741 0.138 234.8 / 0.35)"
+              className="stroke-primary/40"
               strokeWidth="1"
             />
-            <circle cx="30" cy="14" r="2.5" fill="oklch(0.723 0.192 149.6)" />
+            <circle cx="30" cy="14" r="2.5" className="fill-success" />
           </svg>
         </span>
       );
@@ -116,8 +114,8 @@ function renderVisual(visual: MenuVisual) {
     case "webinar":
       return (
         <span className="relative flex w-full items-center justify-center rounded-md bg-foreground/[0.06]">
-          <span className="ms-0.5 size-0 border-y-[6px] border-s-[9px] border-y-transparent border-s-primary-glow" />
-          <span className="absolute top-1 right-1 flex items-center gap-0.5 rounded-sm bg-destructive/80 px-1 font-mono text-[6px] text-foreground">
+          <span className="ms-0.5 size-0 border-y-[6px] border-s-[9px] border-y-transparent border-s-primary" />
+          <span className="absolute top-1 right-1 flex items-center gap-0.5 rounded-sm bg-destructive px-1 text-[6px] font-bold text-destructive-foreground">
             LIVE
           </span>
         </span>
@@ -131,7 +129,7 @@ function renderVisual(visual: MenuVisual) {
               className="flex items-center justify-between gap-1 border-b border-border/70 pb-1"
             >
               <span className={cn(bar, "h-1")} style={{ width: `${60 - i * 10}%` }} />
-              <span className="font-mono text-[7px] leading-none text-primary">+</span>
+              <span className="text-[7px] leading-none text-primary">+</span>
             </span>
           ))}
         </span>

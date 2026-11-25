@@ -20,7 +20,7 @@ export function SegmentTiles({
     <section className="relative py-24 lg:py-32">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         <SectionHeader {...heading} />
-        <div className="border-light mt-14 grid overflow-hidden rounded-[28px] bg-navy/40 md:grid-cols-2">
+        <div className="mt-14 grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-2">
           {segments.map((seg, i) => (
             <Spotlight
               key={seg.slug}
@@ -28,19 +28,10 @@ export function SegmentTiles({
             >
               <AppLink
                 href={`/${seg.slug}`}
-                className="group relative z-10 flex h-full flex-col p-7 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-10"
+                className="group relative z-10 flex h-full flex-col p-7 sm:p-10"
               >
-                <div
-                  aria-hidden
-                  className={cn(
-                    "pointer-events-none absolute inset-0 opacity-60",
-                    i === 0
-                      ? "blueprint-grid"
-                      : "bg-[radial-gradient(ellipse_at_100%_0%,oklch(0.681_0.147_238.6/0.18),transparent_60%)]",
-                  )}
-                />
                 <div className="relative flex items-start justify-between gap-4">
-                  <h3 className="font-display text-[clamp(28px,3.4vw,44px)] leading-[1.05] font-bold tracking-tight text-foreground">
+                  <h3 className="h2-display text-foreground">
                     {seg.name}
                   </h3>
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
@@ -53,24 +44,24 @@ export function SegmentTiles({
                   {seg.hero.rows.slice(0, 3).map((row, r) => (
                     <li
                       key={row.ref}
-                      className="flex items-center gap-3 rounded-xl border border-border/70 bg-[oklch(0.18_0.034_257/0.8)] px-3 py-2.5 transition-transform duration-300 group-hover:translate-x-1"
+                      className="flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2.5 transition-transform duration-300 group-hover:translate-x-1"
                       style={{ transitionDelay: `${r * 40}ms` }}
                     >
                       <ScoreBadge score={row.score} />
                       <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                         {row.title}
                       </span>
-                      <span className="font-mono text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         J-{row.deadlineDays}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="relative mt-8 font-mono text-[11px] leading-relaxed tracking-[0.12em] text-muted-foreground uppercase">
+                <p className="type-meta relative mt-8 tracking-[0.08em] text-muted-foreground uppercase">
                   {seg.trades.slice(0, 6).join(" · ")}
                 </p>
-                <span className="relative mt-6 font-mono text-xs tracking-[0.12em] text-primary uppercase">
+                <span className="type-label relative mt-6 tracking-[0.06em] text-primary uppercase">
                   {linkLabel} →
                 </span>
               </AppLink>

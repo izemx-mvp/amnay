@@ -30,10 +30,10 @@ export function DetectScreen({ active, rows = tenderRows }: ScreenProps & { rows
   return (
     <ProductFrame title={s.detect.title} meta={<SampleTag>{sampleDataLabel}</SampleTag>}>
       <div className="flex flex-wrap items-center gap-2 border-b border-border/60 px-4 py-3">
-        <span className="rounded-full bg-primary/12 px-2.5 py-1 font-mono text-[10px] text-primary">
+        <span className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">
           {s.detect.profile}
         </span>
-        <span className="font-mono text-[10px] text-muted-foreground">{s.detect.counter}</span>
+        <span className="text-xs text-muted-foreground">{s.detect.counter}</span>
       </div>
       <ul>
         {rows.map((row, i) => (
@@ -44,10 +44,10 @@ export function DetectScreen({ active, rows = tenderRows }: ScreenProps & { rows
           >
             <ScoreBadge score={row.score} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-foreground">{row.title}</p>
+              <p className="truncate text-sm font-bold text-foreground">{row.title}</p>
               <p className="text-xs text-muted-foreground">{row.buyer}</p>
             </div>
-            <span className="font-mono text-[11px] text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               J-{row.deadlineDays}
             </span>
           </motion.li>
@@ -67,7 +67,7 @@ export function ReadScreen({ active }: ScreenProps) {
     <ProductFrame title={s.read.title} meta={<SampleTag />}>
       <div className="grid gap-4 p-4 sm:grid-cols-[1.1fr_1fr]">
         <div className="relative rounded-lg bg-foreground/[0.05] p-4">
-          <p className="mb-3 flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
+          <p className="mb-3 flex items-center gap-1.5 text-xs text-muted-foreground">
             <FileText className="size-3" aria-hidden />
             {s.read.file} · {s.read.page}
           </p>
@@ -92,11 +92,11 @@ export function ReadScreen({ active }: ScreenProps) {
             <motion.li
               key={f.label}
               {...enter(i + 3)}
-              className="border-light rounded-xl bg-navy/60 p-3"
+              className="border-light rounded-xl bg-secondary p-3"
             >
-              <p className="text-[11px] text-muted-foreground">{f.label}</p>
-              <p className="mt-0.5 font-display text-lg font-semibold text-foreground">{f.value}</p>
-              <p className="mt-2 inline-flex items-center gap-1 rounded-md bg-primary/12 px-1.5 py-0.5 font-mono text-[10px] text-primary">
+              <p className="text-xs text-muted-foreground">{f.label}</p>
+              <p className="mt-0.5 text-lg font-bold text-foreground">{f.value}</p>
+              <p className="mt-2 inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-xs text-foreground">
                 <Quote className="size-2.5" aria-hidden />
                 {f.cite}
               </p>
@@ -118,14 +118,14 @@ export function DecideScreen({ active }: ScreenProps) {
           {...enter(0)}
           className="flex flex-col items-center justify-center rounded-xl bg-success/10 px-8 py-6 ring-1 ring-success/30"
         >
-          <span className="font-display text-5xl font-bold tracking-tight text-success drop-shadow-[0_0_24px_oklch(0.723_0.192_149.6/0.6)]">
+          <span className="text-5xl font-bold text-success">
             {s.decide.verdict}
           </span>
-          <span className="mt-2 font-mono text-2xl font-semibold text-foreground">
+          <span className="mt-2 text-2xl font-bold text-foreground">
             {s.decide.score}
             <span className="text-sm text-muted-foreground">/100</span>
           </span>
-          <span className="mt-2 max-w-[9rem] text-center text-[11px] text-muted-foreground">
+          <span className="mt-2 max-w-[9rem] text-center text-xs text-muted-foreground">
             {s.decide.verdictNote}
           </span>
         </motion.div>
@@ -134,11 +134,11 @@ export function DecideScreen({ active }: ScreenProps) {
             <div key={c.label}>
               <div className="flex justify-between text-xs">
                 <span className="text-foreground">{c.label}</span>
-                <span className="font-mono text-muted-foreground">{c.value} %</span>
+                <span className="text-muted-foreground">{c.value} %</span>
               </div>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-foreground/10">
                 <motion.div
-                  className="h-full origin-left rounded-full bg-gradient-to-r from-primary to-primary-glow"
+                  className="h-full origin-left rounded-full bg-primary"
                   style={{ width: `${c.value}%` }}
                   initial={reduce ? false : { scaleX: 0 }}
                   animate={{ scaleX: active || reduce ? 1 : 0 }}
@@ -152,7 +152,7 @@ export function DecideScreen({ active }: ScreenProps) {
               <motion.li
                 key={p}
                 {...enter(i + 5)}
-                className="inline-flex items-center gap-1 rounded-full bg-foreground/[0.06] px-2.5 py-1 text-[11px] text-foreground"
+                className="inline-flex items-center gap-1 rounded-full bg-foreground/[0.06] px-2.5 py-1 text-xs text-foreground"
               >
                 <Check className="size-3 text-success" aria-hidden />
                 {p}
@@ -185,10 +185,10 @@ export function RespondScreen({ active }: ScreenProps) {
           ))}
         </ul>
         <div className="p-5">
-          <span className="inline-flex rounded-full bg-success/12 px-2.5 py-1 font-mono text-[10px] text-success">
+          <span className="inline-flex rounded-full bg-success/12 px-2.5 py-1 text-xs text-success">
             {s.respond.style}
           </span>
-          <h4 className="mt-4 font-display text-lg font-semibold text-foreground">
+          <h4 className="mt-4 text-lg font-bold text-foreground">
             {s.respond.heading}
           </h4>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

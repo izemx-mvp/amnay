@@ -27,6 +27,9 @@ export const faqPage = {
   moreTitle: "Une autre question ?",
   moreBody: "Posez-la pendant la démo : 30 minutes, sur un vrai appel d'offres de votre secteur.",
   objectionTag: "Objection fréquente",
+  resultsOne: "réponse",
+  resultsMany: "réponses",
+  cloudHint: "Cliquez une question pour lire la réponse",
 };
 
 export const faqCategories: FaqCategory[] = [

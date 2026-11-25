@@ -67,7 +67,7 @@ function Tile({
   return (
     <Spotlight
       className={cn(
-        "border-light flex rounded-3xl bg-[oklch(0.175_0.032_257/0.7)]",
+        "border-light flex rounded-xl bg-card",
         wide ? "flex-col lg:flex-row-reverse lg:items-center" : "flex-col",
         className,
       )}
@@ -76,10 +76,8 @@ function Tile({
         {children}
       </div>
       <div className={cn("relative z-10 p-6 pt-2", wide && "lg:flex-1 lg:p-10")}>
-        <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
-          {title}
-        </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
+        <h3 className="h3-card text-foreground">{title}</h3>
+        <p className="mt-2 text-muted-foreground">{body}</p>
       </div>
     </Spotlight>
   );
@@ -90,17 +88,17 @@ function CitationVisual({ run }: { run: boolean }) {
   const sample = citation;
   return (
     <div className="relative flex h-full min-h-[300px] items-center justify-center">
-      <div className="relative w-[78%] max-w-sm rotate-[-2deg] rounded-md bg-[oklch(0.96_0.008_250)] p-6 shadow-[0_30px_60px_-20px_oklch(0_0_0/0.6)]">
-        <div className="flex justify-between font-mono text-[9px] text-[oklch(0.45_0.03_258)]">
+      <div className="relative w-[78%] max-w-sm rotate-[-2deg] rounded-md border border-border bg-card p-6 shadow-elevated">
+        <div className="flex justify-between text-xs text-muted-foreground">
           <span>{sample.file}</span>
           <span>{sample.page}</span>
         </div>
         <div className="mt-4 space-y-2">
           {[92, 100, 84, 96, 70, 100, 88, 60, 94, 78].map((w, i) => (
             <div key={i} className="relative h-1.5" style={{ width: `${w}%` }}>
-              <span className="absolute inset-0 rounded-full bg-[oklch(0.25_0.03_258/0.18)]" />
+              <span className="absolute inset-0 rounded-full bg-foreground/15" />
               {(i === 4 || i === 5) && (
-                <span className="animate-pulse-hl absolute -inset-1 rounded-sm bg-primary/45" />
+                <span className="animate-pulse-hl absolute -inset-1 rounded-sm bg-primary/35" />
               )}
             </div>
           ))}
@@ -108,7 +106,7 @@ function CitationVisual({ run }: { run: boolean }) {
       </div>
       {/* answer bubble pointing at the source */}
       <motion.div
-        className="border-light absolute right-2 bottom-4 max-w-[70%] rounded-2xl bg-navy/95 p-3.5 shadow-elevated sm:right-6"
+        className="absolute right-2 bottom-4 max-w-[70%] rounded-xl border border-border bg-card p-3.5 shadow-elevated sm:right-6"
         animate={run ? { y: [0, -6, 0] } : {}}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -116,7 +114,7 @@ function CitationVisual({ run }: { run: boolean }) {
           <Quote className="mt-0.5 size-3 shrink-0 text-primary" aria-hidden />
           {sample.quote}
         </p>
-        <p className="mt-2 inline-flex rounded-md bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] text-primary">
+        <p className="mt-2 inline-flex rounded-md bg-secondary px-1.5 py-0.5 text-xs text-foreground">
           {sample.file} · {sample.page}
         </p>
       </motion.div>
@@ -129,9 +127,9 @@ function ScanVisual() {
   const sample = scans;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <div className="relative overflow-hidden rounded-lg bg-[oklch(0.9_0.012_85)] p-4 text-[oklch(0.3_0.02_60)] contrast-125 grayscale-[0.3]">
-        <p className="font-mono text-[9px] opacity-60">{sample.file}</p>
-        <p dir="rtl" lang="ar" className="mt-3 text-[15px] leading-loose font-medium blur-[0.3px]">
+      <div className="relative overflow-hidden rounded-lg border border-border bg-secondary p-4 text-foreground">
+        <p className="text-xs text-muted-foreground">{sample.file}</p>
+        <p dir="rtl" lang="ar" className="mt-3 text-[15px] leading-loose font-bold blur-[0.3px]">
           {proofs.scanArabic}
         </p>
         <div className="mt-2 space-y-1.5" dir="rtl">
@@ -148,12 +146,12 @@ function ScanVisual() {
           className="animate-scan absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-transparent via-primary/30 to-transparent"
           style={{ ["--scan-distance" as string]: "150px" }}
         >
-          <span className="absolute inset-x-0 top-1/2 h-px bg-primary shadow-[0_0_10px_2px_oklch(0.681_0.147_238.6/0.7)]" />
+          <span className="absolute inset-x-0 top-1/2 h-px bg-primary" />
         </span>
       </div>
-      <div className="rounded-lg bg-navy/70 p-4">
-        <p className="flex items-center gap-1.5 font-mono text-[10px] text-primary">
-          <ScanLine className="size-3" aria-hidden />
+      <div className="rounded-lg bg-secondary p-4">
+        <p className="flex items-center gap-1.5 text-xs font-bold text-foreground">
+          <ScanLine className="size-3 text-primary" aria-hidden />
           OCR · {sample.lang} · {sample.pages}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-foreground">{proofs.scanFrench}</p>
@@ -188,11 +186,11 @@ function ChecklistVisual({ run }: { run: boolean }) {
             >
               {item.ok ? <Check className="size-3" /> : <AlertTriangle className="size-3" />}
             </span>
-            <span className={checked ? "text-foreground" : "text-muted-foreground/60"}>
+            <span className={checked ? "text-foreground" : "text-muted-foreground"}>
               {item.label}
             </span>
             {!item.ok && checked && (
-              <span className="ms-auto font-mono text-[10px] text-warning">
+              <span className="ms-auto text-xs text-warning">
                 {proofs.checklistTodo}
               </span>
             )}
@@ -221,19 +219,19 @@ function PriceVisual({ run }: { run: boolean }) {
         aria-hidden
       >
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.55_0.15_245)] text-primary-foreground shadow-glow"
+          className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-primary text-primary-foreground"
           style={{ backfaceVisibility: "hidden" }}
         >
-          <span className="font-mono text-[10px] tracking-widest uppercase opacity-70">
+          <span className="text-xs tracking-widest uppercase">
             {proofs.priceFrom}
           </span>
-          <span className="font-display text-3xl font-bold tracking-tight">
+          <span className="text-3xl font-bold">
             {proofs.priceValue}
           </span>
-          <span className="font-mono text-[11px]">{proofs.priceUnit}</span>
+          <span className="text-xs">{proofs.priceUnit}</span>
         </div>
         <div
-          className="border-light absolute inset-0 flex items-center justify-center rounded-2xl bg-navy px-4 text-center text-sm font-medium text-foreground"
+          className="absolute inset-0 flex items-center justify-center rounded-xl border border-border bg-secondary px-4 text-center text-sm font-bold text-foreground"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
           {proofs.priceBack}
@@ -247,17 +245,17 @@ function PriceVisual({ run }: { run: boolean }) {
 function EditorVisual({ run }: { run: boolean }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <div className="rounded-lg bg-foreground/[0.04] p-4">
-        <p className="font-mono text-[10px] text-muted-foreground uppercase">
+      <div className="rounded-lg border border-border p-4">
+        <p className="text-xs text-muted-foreground uppercase">
           {proofs.editorSource}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground italic">
           « {proofs.editorSourceText} »
         </p>
       </div>
-      <div className="rounded-lg bg-navy/70 p-4 ring-1 ring-primary/25">
-        <p className="flex items-center gap-1.5 font-mono text-[10px] text-primary uppercase">
-          <Sparkles className="size-3" aria-hidden />
+      <div className="rounded-lg bg-secondary p-4">
+        <p className="flex items-center gap-1.5 text-xs font-bold text-foreground uppercase">
+          <Sparkles className="size-3 text-primary" aria-hidden />
           {proofs.editorAgent}
         </p>
         <p className="mt-2 min-h-[4.5em] text-sm leading-relaxed text-foreground">

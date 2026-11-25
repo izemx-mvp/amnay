@@ -12,6 +12,9 @@ export const pricingHero = {
   title: "Un prix public, sans surprise",
   highlight: ["public,"],
   lead: `Trois formules, une offre auto-hébergée, et une seule unité pour toute l'IA : le crédit. Prix en ${billing.currencyLabel}.`,
+  coinFront: "1 crédit",
+  coinBack: `${creditCosts.madPerCredit} MAD HT`,
+  coinCaption: "Une seule unité pour toute l'IA",
 };
 
 export const plansSection = {
@@ -63,6 +66,8 @@ export const creditsSection = {
     "Les crédits achetés n'expirent jamais.",
     "Une opération lancée n'est jamais interrompue.",
   ],
+  receiptTitle: "Ticket Amnay",
+  receiptFooter: "Coût affiché avant chaque opération",
   orderTitle: "Ordre de consommation",
   order: ["Crédits offerts", "Crédits inclus", "Crédits achetés"],
 };
@@ -105,6 +110,8 @@ export const trialSection = {
     { value: `${trial.members}`, label: "membres" },
   ],
   notes: ["Sans carte bancaire", "Tout est conservé à l'abonnement"],
+  dayPrefix: "J",
+  decision: "Vous décidez",
 };
 
 export const paymentSection = {

@@ -3,7 +3,7 @@ import { Fragment } from "react";
 
 type RevealWordsProps = {
   text: string;
-  /** Words (exact, punctuation included) rendered with the blue gradient + underline sweep. */
+  /** Words (exact, punctuation included) set in the accent colour (no underline). */
   highlight?: readonly string[];
   as?: "h1" | "h2" | "p";
   className?: string;
@@ -13,8 +13,6 @@ type RevealWordsProps = {
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const underline =
-  "absolute inset-x-0 bottom-[0.02em] h-[0.07em] origin-left rounded-full bg-gradient-to-r from-primary to-primary-glow";
 
 /** Headline revealed word by word: each word rises out of its own clipped line box. */
 export function RevealWords(props: RevealWordsProps) {
@@ -34,16 +32,10 @@ function CssReveal({ text, highlight = [], as = "h1", className, delay = 0 }: Re
           <Fragment key={i}>
             <span aria-hidden className="inline-block overflow-hidden pb-[0.1em] align-bottom">
               <span
-                className={`animate-word-in inline-block ${hl ? "relative text-gradient-blue" : ""}`}
+                className={`animate-word-in inline-block ${hl ? "text-primary" : ""}`}
                 style={{ animationDelay: `${wordDelay}ms` }}
               >
                 {word}
-                {hl && (
-                  <span
-                    className={`${underline} animate-sweep-in`}
-                    style={{ animationDelay: `${wordDelay + 450}ms` }}
-                  />
-                )}
               </span>
             </span>
             {i < words.length - 1 && " "}
@@ -75,22 +67,13 @@ function ScrollReveal({ text, highlight = [], as = "h2", className, delay = 0 }:
           <Fragment key={i}>
             <span aria-hidden className="inline-block overflow-hidden pb-[0.1em] align-bottom">
               <motion.span
-                className={hl ? "relative inline-block text-gradient-blue" : "inline-block"}
+                className={hl ? "inline-block text-primary" : "inline-block"}
                 variants={{
                   hidden: { y: "105%", opacity: 0 },
                   show: { y: "0%", opacity: 1, transition: { duration: 0.7, ease } },
                 }}
               >
                 {word}
-                {hl && (
-                  <motion.span
-                    className={underline}
-                    variants={{
-                      hidden: { scaleX: 0 },
-                      show: { scaleX: 1, transition: { duration: 0.9, ease, delay: 0.45 } },
-                    }}
-                  />
-                )}
               </motion.span>
             </span>
             {i < words.length - 1 && " "}

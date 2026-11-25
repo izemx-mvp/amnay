@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import type { BotPose } from "@/components/three/AmnayBot";
+import { PoseBot3D } from "@/components/three/Scenes";
 import type { ImageAsset } from "@/config/images";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +15,7 @@ type BaseProps = {
 };
 
 type MascotImageProps = BaseProps & {
-  /** Radial mask so the square navy edges melt into the page (default on). */
+  /** Radial mask so the square dark edges melt into the section (default on). */
   mask?: boolean;
   /** Gentle idle float (±6px, 4s). Disabled under prefers-reduced-motion. */
   float?: boolean;
@@ -22,7 +24,8 @@ type MascotImageProps = BaseProps & {
 };
 
 /**
- * Robot / agent illustration (square files on dark navy).
+ * Robot / agent illustration (square files on a dark background).
+ * Charter v1.0: render inside dark sections only until redrawn (see config/images.ts).
  * Width/height come from the asset so the box is reserved before load.
  */
 export function MascotImage({
@@ -98,27 +101,27 @@ export function SceneImage({
       {vignette && (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(ellipse_at_center,transparent_55%,oklch(0.149_0.026_259.1/0.7)_100%)] shadow-[inset_0_0_0_1px_oklch(1_0_0/0.06)]"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(ellipse_at_center,transparent_55%,color-mix(in_srgb,var(--background)_70%,transparent)_100%)]"
         />
       )}
     </div>
   );
 }
 
-/** Empty state: a small floating mascot beside a line of copy. */
+/** Empty state: a line of copy beside a small 3D bot (sleep, confused…) on a sable tile. */
 export function EmptyState({
-  image,
+  pose,
   text,
   className,
 }: {
-  image: ImageAsset;
+  pose: BotPose;
   text: string;
   className?: string;
 }) {
   return (
     <div className={cn("flex items-center gap-5 sm:gap-6", className)}>
-      <MascotImage image={image} float sizes="128px" className="w-24 shrink-0 sm:w-32" />
-      <p className="text-lg text-muted-foreground">{text}</p>
+      <PoseBot3D pose={pose} tile className="size-24 shrink-0 sm:size-28" />
+      <p className="text-muted-foreground">{text}</p>
     </div>
   );
 }

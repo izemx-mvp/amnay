@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
@@ -9,17 +10,17 @@ import {
   useTransform,
 } from "framer-motion";
 import { Check, FileSearch, ScanLine } from "lucide-react";
-import { Emblem } from "@/components/brand/Logo";
+import { ChevronDeco } from "@/components/brand/ChevronDeco";
 import { DemoCta, TrialCta } from "@/components/fx/Cta";
 import { RevealWords } from "@/components/fx/RevealWords";
 import { Ticker } from "@/components/fx/Ticker";
 import { useFinePointer, useLoop, useTicker } from "@/components/fx/hooks";
 import { ScoreBadge } from "@/components/shared/ScoreBadge";
-import { heroImages } from "@/config/images";
 import { heroStats } from "@/config/site";
 import { marqueeLabel as defaultMarqueeLabel, sampleDataLabel } from "@/content/common";
 import type { TenderRow } from "@/content/product";
 import { cn } from "@/lib/utils";
+import { HeroScene } from "./HeroScene";
 
 /** Everything the hero needs; home and segment pages each provide their own. */
 export type HeroData = {
@@ -55,11 +56,12 @@ type HeroProps = {
   stats?: boolean;
   surface?: string;
   /**
-   * Home: the duo illustration (user + his agent) as a full-bleed background on
-   * desktop, and as a rounded image under the CTAs on smaller screens. The
-   * animated product window is then rendered elsewhere (see AgentAtWork).
+   * Home: the duo illustration (user + agent) replaces the product window
+   * (rendered further down, see AgentAtWork). The home hero is a dark section.
    */
   backdrop?: boolean;
+  /** Extra decoration layered over the product window (segment pages: their agent). */
+  windowAside?: ReactNode;
 };
 
 /** Home / segment hero: headline + visual (illustration or animated window) + sector marquee. */
@@ -70,39 +72,28 @@ export function Hero({
   stats = false,
   surface = "hero",
   backdrop = false,
+  windowAside,
 }: HeroProps) {
   return (
-    <section className="relative isolate overflow-hidden">
-      {/* light, not boxes */}
-      <div aria-hidden className="grid-fade pointer-events-none absolute inset-0 -z-30" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-10%] -z-30 size-[900px] rounded-full bg-[radial-gradient(circle,oklch(0.681_0.147_238.6/0.22),transparent_62%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-1/3 -left-60 -z-30 size-[600px] rounded-full bg-[radial-gradient(circle,oklch(0.681_0.147_238.6/0.1),transparent_65%)]"
-      />
+    <section className={cn("relative isolate overflow-hidden", backdrop && "theme-dark")}>
+      {/* brand chevron, tone on tone, at the section edge */}
       {!backdrop && (
-        <Emblem
-          alt=""
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 right-[-12%] -z-30 hidden w-[820px] max-w-none -translate-y-1/2 opacity-[0.045] select-none lg:block"
+        <ChevronDeco
+          shape="up"
+          className="absolute -end-24 top-24 -z-30 hidden w-[440px] lg:block"
         />
       )}
 
       {/* Positioning context of the desktop backdrop: the hero minus the marquee. */}
       <div className="relative pt-28 lg:pt-36">
-        {backdrop && <BackdropOverlays />}
-
         <div
           className={cn(
-            "relative mx-auto grid w-full max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8",
-            backdrop && "gap-10 lg:static lg:min-h-[640px]",
+            "mx-auto grid w-full max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8",
+            backdrop && "gap-10 lg:min-h-[600px] lg:pb-6",
           )}
         >
-          <div className="relative lg:col-span-6">
-            <p className="section-label inline-flex items-center gap-2 rounded-full border border-border bg-foreground/[0.03] px-3 py-1.5 text-[11px]">
+          <div className={cn("relative lg:col-span-6", backdrop && "z-10 lg:py-10")}>
+            <p className="section-label inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5">
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
@@ -119,87 +110,42 @@ export function Hero({
               className="h1-display mt-7 text-foreground"
             />
 
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {hero.subtitle}
-            </p>
+            <p className="mt-6 max-w-xl text-muted-foreground">{hero.subtitle}</p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <TrialCta surface={surface}>{hero.primaryCta}</TrialCta>
               {hero.secondaryCta && <DemoCta surface={surface}>{hero.secondaryCta}</DemoCta>}
             </div>
-            <p className="mt-4 font-mono text-xs text-muted-foreground">{hero.microcopy}</p>
+            <p className="type-meta mt-4 text-muted-foreground">{hero.microcopy}</p>
 
             {stats && (
               <dl className="mt-12 grid grid-cols-3 divide-x divide-border border-t border-border pt-6">
                 {heroStats.map((s) => (
                   <div key={s.label} className="px-3 first:ps-0">
                     <dt className="sr-only">{s.label}</dt>
-                    <dd className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                    <dd className="h3-card text-foreground">
                       <Ticker value={s.value} prefix={s.prefix} suffix={s.suffix} />
                     </dd>
-                    <dd className="mt-1 text-xs leading-snug text-muted-foreground">{s.label}</dd>
+                    <dd className="type-meta mt-1 text-muted-foreground">{s.label}</dd>
                   </div>
                 ))}
               </dl>
             )}
           </div>
 
-          {backdrop ? (
-            <HeroBackdrop />
-          ) : (
-            <div className="lg:col-span-6">
+          {!backdrop && (
+            <div className="relative lg:col-span-6">
               <HeroWindow hero={hero} />
+              {windowAside}
             </div>
           )}
         </div>
+
+        {backdrop && <HeroScene hero={hero} />}
       </div>
 
       <Marquee items={marquee} label={marqueeLabel} />
     </section>
-  );
-}
-
-/* ─────────────────────────── duo backdrop ─────────────────────────── */
-
-/**
- * One <picture>, two roles. < md: the portrait crop as a rounded block under the
- * CTAs. md–lg: the wide file, cropped on the characters, still a block (a tall
- * tablet hero would push them behind the text). ≥ lg: the wide file becomes the
- * full-bleed background, width-driven and anchored right so the characters
- * stay clear of the text column at every width.
- */
-function HeroBackdrop() {
-  const { desktop, mobile } = heroImages;
-  return (
-    <picture className="relative block overflow-hidden rounded-3xl ring-1 ring-border/60 lg:static lg:col-span-6 lg:overflow-visible lg:rounded-none lg:ring-0">
-      <source
-        media="(min-width: 768px)"
-        srcSet={desktop.src}
-        width={desktop.width}
-        height={desktop.height}
-      />
-      <img
-        src={mobile.src}
-        width={mobile.width}
-        height={mobile.height}
-        alt={desktop.alt}
-        loading="eager"
-        fetchPriority="high"
-        draggable={false}
-        className="block h-auto w-full select-none md:aspect-[16/10] md:object-cover md:object-[right_center] lg:absolute lg:top-1/2 lg:right-0 lg:-z-20 lg:aspect-[2400/1340] lg:-translate-y-1/2 lg:[mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_78%,transparent)]"
-      />
-    </picture>
-  );
-}
-
-/** Desktop only: left-to-right scrim for the text, and a fade into the marquee. */
-function BackdropOverlays() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden lg:block">
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-background)_0%,var(--color-background)_38%,oklch(0.149_0.026_259.1/0.75)_46%,transparent_62%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background/80 to-transparent" />
-    </div>
   );
 }
 
@@ -227,27 +173,12 @@ export function HeroWindow({ hero }: { hero: HeroData }) {
 
   return (
     <div className="relative" style={fine ? { perspective: 1800 } : undefined}>
-      {/* glow under the window */}
-      <div
-        aria-hidden
-        className="absolute inset-x-[8%] top-[12%] bottom-[-6%] rounded-[40px] bg-primary/25 blur-[80px]"
-      />
       <motion.div
         className="relative"
         style={fine ? { rotateX, rotateY, transformStyle: "preserve-3d" } : {}}
       >
         <HeroSequence hero={hero} />
-        {/* glossy reflection on the glass */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-2xl bg-[linear-gradient(115deg,oklch(1_0_0/0.09),transparent_38%,transparent_70%,oklch(1_0_0/0.03))]"
-        />
       </motion.div>
-      {/* floor reflection */}
-      <div
-        aria-hidden
-        className="mx-auto mt-6 h-10 w-4/5 rounded-[50%] bg-[radial-gradient(ellipse,oklch(0.681_0.147_238.6/0.35),transparent_70%)] blur-md"
-      />
     </div>
   );
 }
@@ -284,16 +215,16 @@ function HeroSequence({ hero }: { hero: HeroData }) {
     <div
       ref={ref}
       data-run={run}
-      className="border-light relative overflow-hidden rounded-2xl bg-[oklch(0.18_0.034_257)] shadow-elevated"
+      className="relative overflow-hidden rounded-xl border border-border bg-card shadow-elevated"
       role="img"
       aria-label={hero.ariaLabel}
     >
-      <div className="flex items-center gap-2 border-b border-border/70 bg-navy/70 px-4 py-2.5">
+      <div className="flex items-center gap-2 border-b border-border/70 bg-secondary px-4 py-2.5">
         <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="size-2.5 rounded-full bg-foreground/15" />
-        <span className="ms-3 font-mono text-[11px] text-muted-foreground">{hero.windowTitle}</span>
-        <span className="ms-auto font-mono text-[9px] tracking-wider text-muted-foreground/70 uppercase">
+        <span className="ms-3 text-xs text-muted-foreground">{hero.windowTitle}</span>
+        <span className="ms-auto text-xs tracking-wider text-muted-foreground uppercase">
           {sampleDataLabel}
         </span>
       </div>
@@ -304,7 +235,7 @@ function HeroSequence({ hero }: { hero: HeroData }) {
             key={row.ref}
             className={cn(
               "absolute inset-x-0 flex items-center gap-3 border-b border-border/50 px-4",
-              i === 0 && shown >= 1 && "bg-primary/[0.07]",
+              i === 0 && shown >= 1 && "bg-secondary/60",
             )}
             style={{ top: i * ROW_H, height: ROW_H }}
             initial={reduce ? false : { opacity: 0, x: 24 }}
@@ -328,12 +259,10 @@ function HeroSequence({ hero }: { hero: HeroData }) {
             )}
             <ScoreBadge score={row.score} />
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[10px] text-primary/90">{row.ref}</p>
-              <p className="truncate text-sm font-medium text-foreground">{row.title}</p>
+              <p className="type-meta text-muted-foreground">{row.ref}</p>
+              <p className="truncate text-sm font-bold text-foreground">{row.title}</p>
             </div>
-            <span className="font-mono text-[11px] text-muted-foreground">
-              J-{row.deadlineDays}
-            </span>
+            <span className="text-xs text-muted-foreground">J-{row.deadlineDays}</span>
           </motion.div>
         ))}
 
@@ -353,7 +282,7 @@ function HeroSequence({ hero }: { hero: HeroData }) {
         </AnimatePresence>
       </div>
 
-      <div className="flex items-center gap-2 border-t border-border/70 bg-navy/70 px-4 py-2.5 font-mono text-[11px] text-muted-foreground">
+      <div className="flex items-center gap-2 border-t border-border/70 bg-secondary px-4 py-2.5 text-xs text-muted-foreground">
         <FileSearch className="size-3.5 shrink-0 text-primary" aria-hidden />
         <AnimatePresence mode="wait">
           <motion.span
@@ -394,15 +323,15 @@ function DetailPanel({ phase, hero }: { phase: number; hero: HeroData }) {
   }, [phase, reduce, s.readerStopPage]);
 
   return (
-    <div className="grid h-full grid-cols-[1fr_auto] gap-3 rounded-xl border border-primary/25 bg-navy/80 p-3">
+    <div className="grid h-full grid-cols-[1fr_auto] gap-3 rounded-lg border border-border bg-background p-3">
       {/* Lecteur */}
       <div className="flex min-w-0 flex-col">
-        <p className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <ScanLine className="size-3 text-primary" aria-hidden />
           <span className="text-foreground">{s.reader}</span>
           <span className="truncate">· {s.readerFile}</span>
         </p>
-        <p className="mt-0.5 font-mono text-[10px] text-primary">
+        <p className="mt-0.5 text-xs text-accent-ink">
           p. <span ref={pageRef}>1</span>/{s.readerPages}
         </p>
         <div className="relative mt-2 flex flex-1 gap-2 overflow-hidden">
@@ -432,7 +361,7 @@ function DetailPanel({ phase, hero }: { phase: number; hero: HeroData }) {
               className="animate-scan absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-transparent via-primary/35 to-transparent"
               style={{ ["--scan-distance" as string]: "88px" }}
             >
-              <span className="absolute inset-x-0 top-1/2 h-px bg-primary-glow shadow-[0_0_12px_2px_oklch(0.741_0.138_234.8/0.8)]" />
+              <span className="absolute inset-x-0 top-1/2 h-px bg-primary" />
             </span>
           )}
         </div>
@@ -441,7 +370,7 @@ function DetailPanel({ phase, hero }: { phase: number; hero: HeroData }) {
             s.facts.map((f, i) => (
               <motion.span
                 key={f}
-                className="truncate rounded-md bg-primary/12 px-1.5 py-0.5 font-mono text-[9px] text-primary"
+                className="truncate rounded-md bg-secondary px-1.5 py-0.5 text-xs text-foreground"
                 initial={reduce ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.12 }}
@@ -459,7 +388,7 @@ function DetailPanel({ phase, hero }: { phase: number; hero: HeroData }) {
           <AnimatePresence>
             {phase >= 4 && (
               <motion.span
-                className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-1 text-[11px] font-semibold text-success ring-1 ring-success/40"
+                className="inline-flex items-center gap-1 rounded-md bg-success px-2.5 py-1 text-xs font-bold text-success-foreground"
                 initial={reduce ? false : { scale: 0.4, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: "spring", stiffness: 420, damping: 16 }}
@@ -513,23 +442,17 @@ function ScoreRing({ value, label }: { value: number; label: string }) {
           fill="none"
           strokeWidth="6"
           strokeLinecap="round"
-          stroke="url(#ring-gradient)"
+          className="stroke-success"
           initial={false}
           animate={{ pathLength: value / 100 }}
           transition={{ duration: reduce ? 0 : 1.1, ease: [0.16, 1, 0.3, 1] }}
         />
-        <defs>
-          <linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="oklch(0.723 0.192 149.6)" />
-            <stop offset="100%" stopColor="oklch(0.741 0.138 234.8)" />
-          </linearGradient>
-        </defs>
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">
-        <span ref={numRef} className="font-display text-2xl font-bold text-foreground tabular-nums">
+        <span ref={numRef} className="text-2xl font-bold text-foreground tabular-nums">
           0
         </span>
-        <span className="-mt-1 font-mono text-[9px] text-muted-foreground uppercase">{label}</span>
+        <span className="-mt-1 text-xs text-muted-foreground uppercase">{label}</span>
       </span>
     </div>
   );
@@ -545,7 +468,7 @@ function Marquee({ items: base, label }: { items: readonly string[]; label: stri
     <div
       ref={ref}
       data-run={run}
-      className="mask-fade-x relative mt-20 overflow-hidden border-y border-border/60 py-5"
+      className="mask-fade-x relative mt-20 overflow-hidden border-y border-border py-5"
       aria-label={label}
     >
       <ul
@@ -556,10 +479,10 @@ function Marquee({ items: base, label }: { items: readonly string[]; label: stri
           <li
             key={i}
             aria-hidden={i >= base.length}
-            className="flex items-center gap-10 font-mono text-sm tracking-[0.12em] whitespace-nowrap text-muted-foreground uppercase"
+            className="type-label flex items-center gap-10 tracking-[0.08em] whitespace-nowrap text-muted-foreground uppercase"
           >
             {c}
-            <span className="text-primary/60" aria-hidden>
+            <span className="text-muted-foreground" aria-hidden>
               ·
             </span>
           </li>

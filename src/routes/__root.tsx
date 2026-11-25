@@ -34,7 +34,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="h3-card text-foreground">
           {errorPage.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">{errorPage.body}</p>
@@ -44,13 +44,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-glow"
+            className="type-label inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {errorPage.retry}
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
+            className="type-label inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong px-5 py-2 text-foreground transition-colors hover:border-foreground"
           >
             {errorPage.home}
           </a>
@@ -72,7 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Amnay télécharge et lit les dossiers d'appels d'offres marocains, vérifie votre éligibilité et rédige votre mémoire technique avec vous.",
       },
       { name: "author", content: "IZEMX" },
-      { name: "theme-color", content: "#050B16" },
+      { name: "theme-color", content: "#f3f6fa" },
       { property: "og:title", content: "Amnay — Amnay lit les marchés publics pour vous" },
       {
         property: "og:description",
@@ -97,11 +97,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
+        // Charter v1.0: Noto Sans 400/700 only (Noto Sans Arabic to be added with the AR version).
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/brand/amnay-emblem.png" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/brand/amnay-favicon-16.png", type: "image/png", sizes: "16x16" },
+      { rel: "icon", href: "/brand/amnay-favicon-32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/brand/amnay-favicon-48.png", type: "image/png", sizes: "48x48" },
+      { rel: "apple-touch-icon", href: "/brand/amnay-mobile-icon-180.png", sizes: "180x180" },
+      { rel: "icon", href: "/brand/amnay-mobile-icon-192.png", type: "image/png", sizes: "192x192" },
     ],
   }),
   shellComponent: RootShell,

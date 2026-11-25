@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { RevealWords } from "@/components/fx/RevealWords";
+import { ChevronDeco } from "@/components/brand/ChevronDeco";
 import { cn } from "@/lib/utils";
 
 type PageHeroProps = {
@@ -14,7 +15,7 @@ type PageHeroProps = {
   className?: string;
 };
 
-/** Inner-page hero: mono label, word-reveal H1, lead, optional visual. */
+/** Inner-page hero: label, word-reveal H1, lead, optional visual. Brand chevron at the edge. */
 export function PageHero({
   label,
   title,
@@ -26,11 +27,9 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section className={cn("relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28", className)}>
-      <div aria-hidden className="grid-fade pointer-events-none absolute inset-0" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-48 right-[-15%] size-[820px] rounded-full bg-[radial-gradient(circle,oklch(0.681_0.147_238.6/0.2),transparent_62%)]"
-      />
+      {!aside && (
+        <ChevronDeco shape="up" className="absolute -end-24 top-28 hidden w-[420px] lg:block" />
+      )}
       <div
         className={cn(
           "relative mx-auto grid w-full max-w-7xl items-center gap-14 px-4 sm:px-6",
@@ -38,7 +37,7 @@ export function PageHero({
         )}
       >
         <div className={cn(aside ? "lg:col-span-6" : "max-w-4xl")}>
-          <p className="section-label inline-flex items-center gap-2 rounded-full border border-border bg-foreground/[0.03] px-3 py-1.5 text-[11px]">
+          <p className="section-label inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5">
             <span className="size-1.5 rounded-full bg-primary" aria-hidden />
             {label}
           </p>
@@ -48,10 +47,10 @@ export function PageHero({
             delay={0.05}
             text={title}
             highlight={highlight ?? []}
-            className="mt-7 font-display text-[clamp(38px,6vw,76px)] leading-[1.02] font-bold tracking-[-0.03em] text-foreground"
+            className="h1-display mt-6 text-foreground"
           />
           {lead && (
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">{lead}</p>
+            <p className="mt-6 max-w-2xl text-muted-foreground">{lead}</p>
           )}
           {children}
         </div>

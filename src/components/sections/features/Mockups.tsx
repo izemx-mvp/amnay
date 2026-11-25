@@ -60,7 +60,7 @@ export function WizardMockup() {
               >
                 <span
                   className={cn(
-                    "flex size-4 shrink-0 items-center justify-center rounded-full font-mono text-[9px]",
+                    "flex size-4 shrink-0 items-center justify-center rounded-full text-xs",
                     i < step
                       ? "bg-success/20 text-success"
                       : i === step
@@ -76,12 +76,12 @@ export function WizardMockup() {
           ))}
         </ol>
         <div className="flex min-h-[300px] flex-col p-5">
-          <p className="font-mono text-[10px] text-primary">
+          <p className="text-xs text-accent-ink">
             {fill(onboarding.stepsLabel, { n: step + 1, total })}
           </p>
           <div className="mt-2 h-1 overflow-hidden rounded-full bg-foreground/10">
             <motion.div
-              className="h-full origin-left rounded-full bg-gradient-to-r from-primary to-primary-glow"
+              className="h-full origin-left rounded-full bg-primary"
               animate={{ scaleX: (step + 1) / total }}
               transition={{ duration: reduce ? 0 : 0.4, ease }}
             />
@@ -95,7 +95,7 @@ export function WizardMockup() {
               exit={reduce ? { opacity: 0 } : { opacity: 0, x: -12 }}
               transition={{ duration: 0.25 }}
             >
-              <h4 className="mt-5 font-display text-lg font-semibold text-foreground">
+              <h4 className="mt-5 text-lg font-bold text-foreground">
                 {current.title}
               </h4>
               <p className="mt-1 text-sm text-muted-foreground">{current.body}</p>
@@ -127,7 +127,7 @@ export function WizardMockup() {
               onClick={() => setStep((s) => Math.min(total - 1, s + 1))}
               disabled={step === total - 1}
               aria-label={onboarding.next}
-              className="flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary-glow disabled:opacity-40"
+              className="flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-40"
             >
               {onboarding.next}
               <ChevronRight className="size-4" />
@@ -149,16 +149,16 @@ export function BriefMockup() {
       <div className="space-y-4 p-5">
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-foreground/[0.04] p-4">
-            <p className="font-mono text-[10px] text-muted-foreground uppercase">{b.newLabel}</p>
-            <p className="mt-1 font-display text-4xl font-bold text-foreground">{b.newValue}</p>
+            <p className="text-xs text-muted-foreground uppercase">{b.newLabel}</p>
+            <p className="mt-1 text-4xl font-bold text-foreground">{b.newValue}</p>
           </div>
           <div className="rounded-xl bg-success/10 p-4 ring-1 ring-success/30">
-            <p className="font-mono text-[10px] text-success uppercase">{b.priorityLabel}</p>
-            <p className="mt-1 font-display text-4xl font-bold text-success">{b.priorityValue}</p>
+            <p className="text-xs text-success uppercase">{b.priorityLabel}</p>
+            <p className="mt-1 text-4xl font-bold text-success">{b.priorityValue}</p>
           </div>
         </div>
         <div>
-          <p className="font-mono text-[10px] text-muted-foreground uppercase">
+          <p className="text-xs text-muted-foreground uppercase">
             {b.deadlinesLabel}
           </p>
           <ul className="mt-2 space-y-1.5">
@@ -166,7 +166,7 @@ export function BriefMockup() {
               <li key={d.tag} className="flex items-center gap-3 text-sm">
                 <span
                   className={cn(
-                    "w-11 rounded-md px-1.5 py-0.5 text-center font-mono text-[11px]",
+                    "w-11 rounded-md px-1.5 py-0.5 text-center text-xs",
                     d.tag === "J-1"
                       ? "bg-destructive/15 text-destructive"
                       : d.tag === "J-3"
@@ -187,7 +187,7 @@ export function BriefMockup() {
               key={a.text}
               className={cn(
                 "flex items-start gap-2 rounded-lg px-3 py-2 text-xs",
-                a.tone === "warning" ? "bg-warning/10 text-warning" : "bg-primary/10 text-primary",
+                a.tone === "warning" ? "bg-warning/10 text-warning" : "bg-secondary text-foreground",
               )}
             >
               {a.tone === "warning" ? (
@@ -200,20 +200,20 @@ export function BriefMockup() {
           ))}
         </ul>
         <div>
-          <p className="font-mono text-[10px] text-muted-foreground uppercase">{b.funnelLabel}</p>
+          <p className="text-xs text-muted-foreground uppercase">{b.funnelLabel}</p>
           <div className="mt-2 flex items-end gap-2">
             {b.funnel.map((f) => (
               <div key={f.label} className="flex-1 text-center">
                 <motion.div
-                  className="mx-auto w-full origin-bottom rounded-t-md bg-gradient-to-t from-primary/40 to-primary-glow/80"
+                  className="mx-auto w-full origin-bottom rounded-t-md bg-gradient-to-t from-primary/40 to-primary/80"
                   style={{ height: `${Math.max(8, (f.value / max) * 72)}px` }}
                   initial={{ scaleY: 0 }}
                   whileInView={{ scaleY: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, ease }}
                 />
-                <p className="mt-1 font-mono text-xs text-foreground">{f.value}</p>
-                <p className="text-[10px] text-muted-foreground">{f.label}</p>
+                <p className="mt-1 text-xs text-foreground">{f.value}</p>
+                <p className="text-xs text-muted-foreground">{f.label}</p>
               </div>
             ))}
           </div>
@@ -234,14 +234,14 @@ export function ScoringMockup() {
   return (
     <ProductFrame title={scoring.windowTitle} meta={<SampleTag />}>
       <div className="p-5">
-        <p className="font-mono text-[10px] text-muted-foreground uppercase">
+        <p className="text-xs text-muted-foreground uppercase">
           {scoring.profilesLabel}
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {scoring.profiles.map((p) => (
             <span
               key={p}
-              className="rounded-full bg-primary/12 px-2.5 py-1 font-mono text-[10px] text-primary"
+              className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground"
             >
               {p}
             </span>
@@ -249,7 +249,7 @@ export function ScoringMockup() {
         </div>
 
         <div className="mt-5 rounded-xl border border-border bg-background/40 p-4">
-          <p className="text-sm font-medium text-foreground">{sample.title}</p>
+          <p className="text-sm font-bold text-foreground">{sample.title}</p>
           <div className="mt-3 flex items-center gap-4">
             <button
               type="button"
@@ -259,7 +259,7 @@ export function ScoringMockup() {
             >
               <span className="text-center">
                 <ScoreBadge score={sample.pre} className="opacity-70" />
-                <span className="mt-1 block font-mono text-[9px] text-muted-foreground uppercase">
+                <span className="mt-1 block text-xs text-muted-foreground uppercase">
                   {scoring.preLabel}
                 </span>
               </span>
@@ -279,7 +279,7 @@ export function ScoringMockup() {
                 >
                   <ScoreBadge score={sample.full} />
                 </span>
-                <span className="mt-1 block font-mono text-[9px] text-muted-foreground uppercase">
+                <span className="mt-1 block text-xs text-muted-foreground uppercase">
                   {scoring.fullLabel}
                 </span>
               </span>
@@ -319,7 +319,7 @@ export function ScoringMockup() {
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <p className="mt-4 font-mono text-[10px] text-muted-foreground uppercase">
+              <p className="mt-4 text-xs text-muted-foreground uppercase">
                 {scoring.reasonLabel}
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -330,7 +330,7 @@ export function ScoringMockup() {
                     aria-pressed={reason === r}
                     onClick={() => setReason(r)}
                     className={cn(
-                      "rounded-md px-2 py-1 text-[11px] transition-colors",
+                      "rounded-md px-2 py-1 text-xs transition-colors",
                       reason === r
                         ? "bg-destructive/20 text-foreground"
                         : "bg-foreground/[0.05] text-muted-foreground hover:text-foreground",
@@ -368,7 +368,7 @@ export function TenderSheetMockup() {
             <Tabs.Trigger
               key={t.id}
               value={t.id}
-              className="relative shrink-0 rounded-t-md px-3 py-2 text-xs whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:bg-primary/10 data-[state=active]:text-foreground data-[state=active]:after:absolute data-[state=active]:after:inset-x-2 data-[state=active]:after:bottom-0 data-[state=active]:after:h-0.5 data-[state=active]:after:rounded-full data-[state=active]:after:bg-primary"
+              className="relative shrink-0 rounded-t-md px-3 py-2 text-xs whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:bg-primary/10 data-[state=active]:text-foreground data-[state=active]:after:absolute data-[state=active]:after:inset-x-2 data-[state=active]:after:bottom-0 data-[state=active]:after:h-0.5 data-[state=active]:after:rounded-lg data-[state=active]:after:bg-primary"
             >
               {t.label}
             </Tabs.Trigger>
@@ -386,7 +386,7 @@ export function TenderSheetMockup() {
                   key={r.k}
                   className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4 py-2.5 text-sm"
                 >
-                  <dt className="truncate font-mono text-xs text-muted-foreground">{r.k}</dt>
+                  <dt className="truncate text-xs text-muted-foreground">{r.k}</dt>
                   <dd
                     className={cn(
                       "text-foreground",
@@ -445,7 +445,7 @@ export function AnalysisRuleMockup() {
                   : "border-border hover:border-primary/40",
               )}
             >
-              <span className="flex items-center gap-2 text-sm font-medium text-foreground">
+              <span className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <span
                   className={cn(
                     "size-3 rounded-full border-2",
@@ -468,7 +468,7 @@ export function AnalysisRuleMockup() {
             <label htmlFor={id} className="text-sm text-muted-foreground">
               {analysisRule.thresholdLabel}
             </label>
-            <output htmlFor={id} className="font-mono text-lg font-semibold text-foreground">
+            <output htmlFor={id} className="text-lg font-bold text-foreground">
               ≥ {threshold}
             </output>
           </div>
@@ -481,16 +481,16 @@ export function AnalysisRuleMockup() {
             value={threshold}
             disabled={mode === "manual"}
             onChange={(e) => setThreshold(Number(e.target.value))}
-            className="range-glow mt-2"
+            className="range-brand mt-2"
             style={{ ["--p" as string]: `${pct}%` }}
           />
         </div>
         <div className="rounded-xl bg-foreground/[0.04] p-4">
-          <p className="font-mono text-[10px] text-muted-foreground uppercase">
+          <p className="text-xs text-muted-foreground uppercase">
             {analysisRule.estimateLabel}
           </p>
           <p
-            className="mt-1 font-display text-2xl font-semibold text-foreground"
+            className="mt-1 text-2xl font-bold text-foreground"
             aria-live="polite"
           >
             {fill(analysisRule.estimate, { n, c: frNumber(n * creditCosts.analysis) })}
@@ -508,7 +508,7 @@ export function MemoEditorMockup() {
     <ProductFrame title={memo.windowTitle} meta={<SampleTag />}>
       <div className="grid sm:grid-cols-[200px_1fr]">
         <div className="border-b border-border/60 p-3 sm:border-e sm:border-b-0">
-          <p className="px-2 font-mono text-[10px] text-muted-foreground uppercase">
+          <p className="px-2 text-xs text-muted-foreground uppercase">
             {memo.outlineLabel}
           </p>
           <ul className="mt-2 space-y-1">
@@ -526,7 +526,7 @@ export function MemoEditorMockup() {
                     o.state === "done"
                       ? "bg-success"
                       : o.state === "active"
-                        ? "bg-primary-glow"
+                        ? "bg-primary"
                         : "bg-foreground/20",
                   )}
                   aria-hidden
@@ -537,7 +537,7 @@ export function MemoEditorMockup() {
           </ul>
         </div>
         <div className="p-5">
-          <h4 className="font-display text-lg font-semibold text-foreground">{memo.heading}</h4>
+          <h4 className="text-lg font-bold text-foreground">{memo.heading}</h4>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {memo.text}
             <span
@@ -545,14 +545,14 @@ export function MemoEditorMockup() {
               aria-hidden
             />
           </p>
-          <p className="mt-4 font-mono text-[10px] text-muted-foreground uppercase">
+          <p className="mt-4 text-xs text-muted-foreground uppercase">
             {memo.sourcesLabel}
           </p>
           <ul className="mt-1.5 flex flex-wrap gap-1.5">
             {memo.sources.map((s) => (
               <li
                 key={s}
-                className="inline-flex items-center gap-1 rounded-md bg-primary/12 px-1.5 py-0.5 font-mono text-[10px] text-primary"
+                className="inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-xs text-foreground"
               >
                 <FileText className="size-2.5" aria-hidden />
                 {s}
@@ -563,13 +563,13 @@ export function MemoEditorMockup() {
             {memo.actions.map((a) => (
               <span
                 key={a}
-                className="rounded-full border border-border px-2.5 py-1 text-[11px] text-foreground"
+                className="rounded-full border border-border px-2.5 py-1 text-xs text-foreground"
               >
                 {a}
               </span>
             ))}
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-success">{memo.compliance}</span>
             <span className="text-muted-foreground">{memo.version}</span>
           </div>
@@ -595,17 +595,17 @@ export function LibraryMockup() {
               key={r.title}
               className="flex items-center gap-3 rounded-lg bg-foreground/[0.03] px-3 py-2"
             >
-              <span className="w-20 shrink-0 font-mono text-[10px] text-primary uppercase">
+              <span className="w-20 shrink-0 text-xs text-accent-ink uppercase">
                 {r.kind}
               </span>
               <span className="min-w-0 flex-1 truncate text-sm text-foreground">{r.title}</span>
-              <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline">
+              <span className="hidden text-xs text-muted-foreground sm:inline">
                 {r.meta}
               </span>
             </li>
           ))}
         </ul>
-        <p className="mt-5 font-mono text-[10px] text-muted-foreground uppercase">
+        <p className="mt-5 text-xs text-muted-foreground uppercase">
           {library.vaultLabel}
         </p>
         <ul className="mt-2 divide-y divide-border/60">
@@ -617,7 +617,7 @@ export function LibraryMockup() {
                 <span className="text-foreground">{v.name}</span>
                 <span
                   className={cn(
-                    "rounded-md px-2 py-0.5 font-mono text-[10px]",
+                    "rounded-md px-2 py-0.5 text-xs",
                     expired
                       ? "bg-destructive/15 text-destructive"
                       : soon
@@ -648,7 +648,7 @@ export function PipelineMockup() {
       <div className="flex gap-2 overflow-x-auto p-3 [scrollbar-width:thin]">
         {pipeline.columns.map((col) => (
           <div key={col.id} className="w-36 shrink-0 rounded-lg bg-foreground/[0.03] p-2">
-            <p className="flex items-center justify-between px-1 font-mono text-[10px] text-muted-foreground uppercase">
+            <p className="flex items-center justify-between px-1 text-xs text-muted-foreground uppercase">
               <span className="truncate">{col.label}</span>
               <span>{col.cards.length}</span>
             </p>
@@ -657,7 +657,7 @@ export function PipelineMockup() {
                 <li
                   key={c}
                   className={cn(
-                    "rounded-md border bg-[oklch(0.2_0.04_257)] p-2 text-[11px] leading-snug text-foreground",
+                    "rounded-md border bg-secondary p-2 text-xs leading-snug text-foreground",
                     col.id === "won"
                       ? "border-success/40"
                       : col.id === "lost"
@@ -677,7 +677,7 @@ export function PipelineMockup() {
           <span
             key={ch.label}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px]",
+              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs",
               ch.available
                 ? "bg-primary/12 text-primary"
                 : "border border-dashed border-border text-muted-foreground",
@@ -704,7 +704,7 @@ export function IntelligenceMockup() {
   return (
     <ProductFrame title={intelligence.windowTitle} meta={<SampleTag />}>
       <div className="p-5">
-        <p className="font-mono text-[10px] text-muted-foreground uppercase">
+        <p className="text-xs text-muted-foreground uppercase">
           {intelligence.chartLabel}
         </p>
         <div className="relative mt-4 flex h-40 items-end gap-2 border-b border-border">
@@ -720,11 +720,11 @@ export function IntelligenceMockup() {
             />
           ))}
           <span
-            className="absolute inset-x-0 border-t-2 border-dashed border-primary-glow"
+            className="absolute inset-x-0 border-t-2 border-dashed border-primary"
             style={{ bottom: `${intelligence.yourBar}%` }}
             aria-hidden
           >
-            <span className="absolute -top-6 right-0 rounded-md bg-primary px-1.5 py-0.5 font-mono text-[10px] text-primary-foreground">
+            <span className="absolute -top-6 right-0 rounded-md bg-primary px-1.5 py-0.5 text-xs text-primary-foreground">
               {intelligence.yourPrice}
             </span>
           </span>

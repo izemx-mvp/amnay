@@ -82,7 +82,7 @@ export function BillingToggle({
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div
-        className="relative flex rounded-full border border-border bg-background/60 p-1"
+        className="relative flex rounded-lg border border-border bg-card p-1"
         role="group"
         aria-label={copy.billingLabel}
       >
@@ -93,7 +93,7 @@ export function BillingToggle({
             aria-pressed={value === o.id}
             onClick={() => onChange(o.id)}
             className={cn(
-              "relative rounded-full px-5 py-2 text-sm font-medium transition-colors",
+              "type-label relative min-h-11 rounded-md px-5 py-2 transition-colors",
               value === o.id
                 ? "text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -102,7 +102,7 @@ export function BillingToggle({
             {value === o.id && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-full bg-primary shadow-glow"
+                className="absolute inset-0 rounded-md bg-primary"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
@@ -110,7 +110,7 @@ export function BillingToggle({
           </button>
         ))}
       </div>
-      <span className="rounded-full bg-success/12 px-2.5 py-1 font-mono text-[11px] text-success">
+      <span className="rounded-md border border-success/40 bg-success/10 px-2.5 py-1 text-xs font-bold text-success">
         {copy.freeMonths}
       </span>
     </div>
@@ -143,7 +143,7 @@ export function PricingTable({ heading, recommendedId, id }: PricingTableProps) 
         <DesktopTable rows={rows} bill={bill} recommendedId={recommendedId} />
         <MobilePlans rows={rows} bill={bill} recommendedId={recommendedId} />
 
-        <p className="mt-6 font-mono text-xs text-muted-foreground">
+        <p className="mt-6 text-xs text-muted-foreground">
           {billing.currencyLabel} · 1 crédit = {creditCosts.madPerCredit} {billing.currencyLabel}
         </p>
       </div>
@@ -162,8 +162,15 @@ function DesktopTable({
   bill: Billing;
   recommendedId: PlanId | undefined;
 }) {
+  /* The tinted column follows the pointer, else the simulator's pick, else Pro. */
+  const [hover, setHover] = useState<ColumnId | null>(null);
+  const active: ColumnId = hover ?? recommendedId ?? "pro";
+  const tint = (c: ColumnId) =>
+    cn("transition-colors duration-300", c === active && "bg-primary/[0.06]");
   return (
-    <div className="border-light relative mt-14 hidden rounded-3xl bg-navy/40 lg:block">
+    <div
+      onMouseLeave={() => setHover(null)}
+      className="relative mt-14 hidden overflow-hidden rounded-xl border border-border bg-card lg:block">
       <table className="w-full table-fixed border-collapse text-sm">
         <caption className="sr-only">{heading(bill)}</caption>
         <colgroup>
@@ -175,22 +182,25 @@ function DesktopTable({
         <thead>
           <tr>
             <th scope="col" className="p-6 text-start align-bottom">
-              <span className="section-label text-[10px]">{copy.rowsLabel}</span>
+              <span className="section-label">{copy.rowsLabel}</span>
             </th>
             {columns.map((c) => (
               <th
                 key={c}
                 scope="col"
+                onMouseEnter={() => setHover(c)}
                 className={cn(
                   "relative p-6 text-start align-top font-normal",
-                  c === "pro" && "bg-primary/[0.06]",
-                  c === "selfHosted" && "border-s border-dashed border-border",
+                  tint(c),
+                  c === "selfHosted" && "border-s border-dashed border-border-strong",
                 )}
               >
-                {c === "pro" && (
-                  <span
+                {c === active && (
+                  <motion.span
+                    layoutId="plan-col-bar"
                     aria-hidden
-                    className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-primary to-primary-glow"
+                    className="absolute inset-x-0 top-0 h-1 bg-primary"
+                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 )}
                 <PlanHead column={c} bill={bill} recommended={recommendedId === c} />
@@ -200,17 +210,18 @@ function DesktopTable({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.label} className="border-t border-border/70">
+            <tr key={row.label} className="border-t border-border">
               <th scope="row" className="px-6 py-3.5 text-start font-normal text-muted-foreground">
                 {row.label}
               </th>
               {columns.map((c) => (
                 <td
                   key={c}
+                  onMouseEnter={() => setHover(c)}
                   className={cn(
                     "px-6 py-3.5 text-foreground",
-                    c === "pro" && "bg-primary/[0.06]",
-                    c === "selfHosted" && "border-s border-dashed border-border",
+                    tint(c),
+                    c === "selfHosted" && "border-s border-dashed border-border-strong",
                   )}
                 >
                   <CellValue value={row.values[c]} />
@@ -218,15 +229,16 @@ function DesktopTable({
               ))}
             </tr>
           ))}
-          <tr className="border-t border-border/70">
+          <tr className="border-t border-border">
             <td />
             {columns.map((c) => (
               <td
                 key={c}
+                onMouseEnter={() => setHover(c)}
                 className={cn(
                   "p-6",
-                  c === "pro" && "rounded-b-3xl bg-primary/[0.06]",
-                  c === "selfHosted" && "border-s border-dashed border-border",
+                  tint(c),
+                  c === "selfHosted" && "border-s border-dashed border-border-strong",
                 )}
               >
                 <PlanCta column={c} />
@@ -253,18 +265,18 @@ function PlanHead({
   if (column === "selfHosted") {
     return (
       <div>
-        <p className="font-display text-lg font-semibold text-foreground">{copy.selfHostedName}</p>
+        <p className="h3-card text-foreground">{copy.selfHostedName}</p>
         <p className="mt-1 min-h-10 text-xs leading-snug text-muted-foreground">
           {copy.selfHostedTarget}
         </p>
-        <p className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground">
+        <p className="mt-4 text-3xl font-bold text-foreground">
           {frNumber(selfHosted.yearly)}
         </p>
-        <p className="font-mono text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {billing.currencyLabel}
           {copy.perYear}
         </p>
-        <p className="mt-1 h-4 font-mono text-[11px] text-primary">
+        <p className="mt-1 h-4 text-xs text-accent-ink">
           {fill(copy.selfHostedSetup, { n: frNumber(selfHosted.setup) })}
         </p>
       </div>
@@ -275,27 +287,28 @@ function PlanHead({
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2">
-        <p className="font-display text-lg font-semibold text-foreground">{plan.name}</p>
+        <p className="h3-card text-foreground">{plan.name}</p>
         {plan.highlighted && (
-          <span className="rounded-full bg-gradient-to-r from-primary to-primary-glow px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
+          <span className="rounded-md bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
             {copy.popular}
           </span>
         )}
       </div>
       <p className="mt-1 min-h-10 text-xs leading-snug text-muted-foreground">{plan.target}</p>
-      <p className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground">
+      <p className="mt-4 text-3xl font-bold text-foreground">
         <Ticker value={priceOf(plan, bill)} duration={0.5} />
       </p>
-      <p className="font-mono text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {billing.currencyLabel}
         {bill === "monthly" ? copy.perMonth : copy.perYear}
       </p>
-      <p className="mt-1 h-4 font-mono text-[11px] text-primary">
+      <p className="mt-1 h-4 text-xs text-accent-ink">
         {bill === "yearly" &&
           fill(copy.yearlyEquivalent, { n: frNumber(Math.round(plan.yearly / 12)) })}
       </p>
       {recommended && (
-        <span className="mt-3 inline-flex rounded-full bg-success/15 px-2 py-0.5 text-[10px] font-medium text-success">
+        <span className="mt-3 inline-flex items-center gap-1 rounded-md border border-success/40 bg-success/10 px-2 py-0.5 text-xs font-bold text-success">
+          <Check className="size-3" aria-hidden />
           {copy.recommended}
         </span>
       )}
@@ -308,7 +321,7 @@ function PlanCta({ column }: { column: ColumnId }) {
     return (
       <AppLink
         href={routes.enterprise}
-        className="flex h-11 w-full items-center justify-center rounded-full border border-border text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-primary/5"
+        className="type-label flex h-11 w-full items-center justify-center rounded-lg border border-border-strong text-foreground transition-colors hover:border-foreground"
       >
         {copy.selfHostedCta}
       </AppLink>
@@ -324,7 +337,7 @@ function PlanCta({ column }: { column: ColumnId }) {
   return (
     <a
       {...trialLinkProps(`pricing_${column}`)}
-      className="flex h-11 w-full items-center justify-center rounded-full border border-border text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-primary/5"
+      className="type-label flex h-11 w-full items-center justify-center rounded-lg border border-border-strong text-foreground transition-colors hover:border-foreground"
     >
       {copy.cta}
     </a>
@@ -342,7 +355,7 @@ function CellValue({ value }: { value: Cell }) {
   if (value === false)
     return (
       <>
-        <Minus className="size-4 text-muted-foreground/40" aria-hidden />
+        <Minus className="size-4 text-muted-foreground" aria-hidden />
         <span className="sr-only">{copy.notIncluded}</span>
       </>
     );
@@ -368,13 +381,13 @@ function MobilePlans({
     <Tabs.Root defaultValue="pro" className="mt-10 lg:hidden">
       <Tabs.List
         aria-label={copy.switcherLabel}
-        className="grid grid-cols-4 gap-1 rounded-full border border-border bg-background/60 p-1"
+        className="grid grid-cols-4 gap-1 rounded-lg border border-border bg-card p-1"
       >
         {columns.map((c) => (
           <Tabs.Trigger
             key={c}
             value={c}
-            className="rounded-full px-1 py-2 text-xs font-medium text-muted-foreground transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:text-sm"
+            className="min-h-11 rounded-md px-1 py-2 text-xs font-bold text-muted-foreground transition-colors data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:text-sm"
           >
             {names[c]}
           </Tabs.Trigger>
@@ -385,12 +398,12 @@ function MobilePlans({
           key={c}
           value={c}
           className={cn(
-            "border-light mt-5 rounded-3xl p-6 outline-none",
-            c === "pro" ? "bg-[oklch(0.2_0.045_256)]" : "bg-navy/40",
+            "mt-5 rounded-xl border bg-card p-6",
+            c === "pro" ? "border-primary" : "border-border",
           )}
         >
           <PlanHead column={c} bill={bill} recommended={recommendedId === c} />
-          <dl className="mt-6 divide-y divide-border/70 border-t border-border/70">
+          <dl className="mt-6 divide-y divide-border border-t border-border">
             {rows.map((row) => (
               <div key={row.label} className="flex items-center justify-between gap-4 py-3 text-sm">
                 <dt className="text-muted-foreground">{row.label}</dt>
@@ -433,38 +446,37 @@ export function PricingSummary({ heading, link, labels }: PricingSummaryProps) {
               key={plan.id}
               className={cn(
                 "relative py-8 md:px-8 md:first:ps-0 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-t-0 md:[&:not(:first-child)]:border-s",
-                plan.highlighted &&
-                  "md:bg-[radial-gradient(ellipse_at_50%_0%,oklch(0.681_0.147_238.6/0.14),transparent_70%)]",
+
               )}
             >
               {plan.highlighted && (
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 top-0 hidden h-0.5 bg-gradient-to-r from-primary to-primary-glow md:block"
+                  className="absolute inset-x-0 top-0 hidden h-0.5 bg-primary md:block"
                 />
               )}
               <div className="flex items-center gap-2">
-                <h3 className="font-display text-xl font-semibold text-foreground">{plan.name}</h3>
+                <h3 className="h3-card text-foreground">{plan.name}</h3>
                 {plan.highlighted && (
-                  <span className="rounded-full bg-gradient-to-r from-primary to-primary-glow px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
+                  <span className="rounded-md bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
                     {copy.popular}
                   </span>
                 )}
               </div>
               <p className="mt-1 text-sm text-muted-foreground">{plan.target}</p>
               <p className="mt-6 flex items-baseline gap-1.5">
-                <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                <span className="text-5xl font-bold text-foreground">
                   {frNumber(plan.monthly)}
                 </span>
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {billing.currencyLabel}
                   {labels.perMonth}
                 </span>
               </p>
-              <p className="mt-1 font-mono text-xs text-primary">
+              <p className="mt-1 text-xs text-accent-ink">
                 {fill(labels.fromYearly, { n: frNumber(Math.round(plan.yearly / 12)) })}
               </p>
-              <p className="mt-4 text-sm text-foreground/90">
+              <p className="mt-4 text-sm text-foreground">
                 {fill(labels.credits, { n: frNumber(plan.credits) })}
               </p>
             </li>

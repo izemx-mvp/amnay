@@ -14,6 +14,7 @@ export const demoPage = {
     "Le dossier lu en direct, avec l'éligibilité vérifiée et les sources",
     "Une section de mémoire technique rédigée dans votre style",
   ],
+  durationLabel: "30 min",
   formTitle: "Vos coordonnées",
   bookingTitle: "Choisissez un créneau",
   offerLabels: { fondateurs: "Offre Fondateurs" } as Record<string, string>,

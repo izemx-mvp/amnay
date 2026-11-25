@@ -1,15 +1,14 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Magnetic } from "@/components/fx/Magnetic";
-import { MascotImage } from "@/components/shared/Mascot";
-import { botImages } from "@/config/images";
+import { PoseBot3D } from "@/components/three/Scenes";
 import { forms } from "@/content/common";
 import { cn } from "@/lib/utils";
 
 /** Shared form primitives: floating-label fields, chip groups, success state. */
 
 export const inputCls =
-  "peer h-14 w-full rounded-xl border bg-background/40 px-4 pt-5 text-[15px] text-foreground outline-none transition-colors focus:border-primary focus:bg-background/70";
+  "peer h-14 w-full rounded-lg border bg-card px-4 pt-5 text-base text-foreground outline-none transition-colors focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function Field({
   label,
@@ -30,14 +29,14 @@ export function Field({
   children: (id: string, className: string) => ReactNode;
 }) {
   const id = useId();
-  const cls = cn(inputCls, error ? "border-destructive/70" : "border-border", prefix && "ps-16");
+  const cls = cn(inputCls, error ? "border-destructive" : "border-input", prefix && "ps-16");
   const errorId = `${id}-error`;
   return (
     <div>
       <div className="relative">
         {children(id, cls)}
         {prefix && (
-          <span className="pointer-events-none absolute start-4 bottom-[9px] font-mono text-[15px] text-muted-foreground">
+          <span className="pointer-events-none absolute start-4 bottom-[9px] text-base text-muted-foreground">
             {prefix}
           </span>
         )}
@@ -67,7 +66,7 @@ export function ErrorText({ message, id }: { message: string | undefined; id?: s
         <motion.p
           id={id}
           role="alert"
-          className="mt-1.5 text-xs text-destructive"
+          className="type-meta mt-1.5 text-destructive"
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
@@ -95,7 +94,7 @@ export function ChipGroup({
 }) {
   return (
     <fieldset>
-      <legend className="text-xs text-muted-foreground">{legend}</legend>
+      <legend className="type-label text-foreground">{legend}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {options.map((s) => (
           <button
@@ -104,10 +103,10 @@ export function ChipGroup({
             aria-pressed={value === s}
             onClick={() => onChange(s)}
             className={cn(
-              "rounded-full border px-4 py-2 font-mono text-xs transition-colors",
+              "type-label min-h-11 rounded-lg border px-4 py-2 transition-colors",
               value === s
-                ? "border-primary bg-primary/15 text-foreground"
-                : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-input bg-card text-foreground hover:border-primary",
             )}
           >
             {s}
@@ -128,7 +127,7 @@ export function SubmitButton({ children, pending }: { children: ReactNode; pendi
       <button
         type="submit"
         disabled={pending || !ready}
-        className="btn-shine h-13 w-full rounded-full bg-primary text-[15px] font-medium text-primary-foreground shadow-[0_10px_40px_-10px_oklch(0.681_0.147_238.6/0.8)] transition-colors hover:bg-primary-glow disabled:opacity-70"
+        className="type-label h-12 w-full rounded-lg bg-primary text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70"
       >
         {pending ? forms.sending : children}
       </button>
@@ -138,7 +137,7 @@ export function SubmitButton({ children, pending }: { children: ReactNode; pendi
 
 export function FormShell({ children }: { children: ReactNode }) {
   return (
-    <div className="border-light relative rounded-3xl bg-[oklch(0.17_0.032_258/0.85)] p-6 shadow-elevated sm:p-9">
+    <div className="relative rounded-xl border border-border bg-card p-6 shadow-elevated sm:p-9">
       {children}
     </div>
   );
@@ -159,15 +158,9 @@ export function Success({ title, message }: { title: string; message: string }) 
         animate={{ scale: 1, opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 380, damping: 14, delay: 0.1 }}
       >
-        <MascotImage
-          image={botImages.pouce}
-          priority
-          float
-          sizes="176px"
-          className="w-40 sm:w-44"
-        />
+        <PoseBot3D pose="thumbsUp" popIn tile className="size-40 sm:size-44" />
       </motion.div>
-      <p className="mt-6 font-display text-2xl font-semibold text-foreground">{title}</p>
+      <p className="h3-card mt-6 text-foreground">{title}</p>
       <p className="mt-2 max-w-sm text-muted-foreground">{message}</p>
     </motion.div>
   );

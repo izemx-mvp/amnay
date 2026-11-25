@@ -2,10 +2,16 @@
  * Every illustration of the Amnay mascots, with intrinsic sizes (no layout shift)
  * and French alt text. Swap a file here and every page follows.
  *
- * Story: the man is the user (SME owner answering tenders); the cube robot is
- * his Amnay agent doing the work. All files have a dark navy background —
- * never place them on a light surface.
+ * Story: the man is the user (SME owner answering tenders); the white cube robot
+ * is his Amnay agent doing the work.
+ *
+ * Charter v2 "Bleu franc & marine" art (Nov 2026):
+ *   - agents/* and hero/* sit on deep navy close to `.theme-dark` → use them in
+ *     dark sections (radial mask melts the edges).
+ *   - bot/* and scenes/scene-fondateurs-pass sit on light blue-grey → light pages.
+ *   - scenes/scene-probleme-dossiers is a navy night scene → rounded card anywhere.
  */
+export const mascotsOnLight = true;
 
 export type ImageAsset = {
   src: string;
@@ -19,8 +25,8 @@ const DIR = "/images";
 export const heroImages = {
   desktop: {
     src: `${DIR}/hero/hero-duo-desk.webp`,
-    width: 2400,
-    height: 1340,
+    width: 1672,
+    height: 941,
     alt: "Dirigeant détendu pendant que l'agent Amnay analyse les appels d'offres",
   },
   mobile: {
@@ -34,15 +40,15 @@ export const heroImages = {
 export const sceneImages = {
   probleme: {
     src: `${DIR}/scenes/scene-probleme-dossiers.webp`,
-    width: 1800,
-    height: 1005,
+    width: 1679,
+    height: 937,
     alt: "Dirigeant submergé par les dossiers d'appels d'offres",
   },
   fondateurs: {
     src: `${DIR}/scenes/scene-fondateurs-pass.webp`,
-    width: 1600,
-    height: 1195,
-    alt: "Dirigeant tenant son pass Fondateurs doré, l'agent Amnay souriant à ses côtés",
+    width: 1451,
+    height: 1084,
+    alt: "Dirigeant tenant son pass Fondateurs, l'agent Amnay souriant à ses côtés",
   },
 } as const satisfies Record<string, ImageAsset>;
 
@@ -71,7 +77,7 @@ const AGENT_ALTS: Record<AgentKey, string> = {
   lecteur: "Agent Lecteur d'Amnay avec des lunettes, lisant un dossier",
   juge: "Agent Juge d'Amnay avec un marteau et une coche verte",
   redacteur: "Agent Rédacteur d'Amnay écrivant avec un stylo lumineux",
-  greffier: "Agent Greffier d'Amnay avec un dossier scellé et un tampon « approved »",
+  greffier: "Agent Greffier d'Amnay avec un dossier scellé et un tampon « validé »",
   analyste: "Agent Analyste d'Amnay avec une loupe, entouré de graphiques",
   vigie: "Agent Vigie d'Amnay avec un phare et une cloche d'alerte",
 };

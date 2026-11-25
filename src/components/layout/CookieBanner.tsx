@@ -3,7 +3,7 @@ import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AppLink } from "@/components/shared/AppLink";
 import { MascotImage } from "@/components/shared/Mascot";
-import { botImages } from "@/config/images";
+import { botImages, mascotsOnLight } from "@/config/images";
 import { site } from "@/config/site";
 import { cookieBanner as copy } from "@/content/common";
 import { routes } from "@/content/navigation";
@@ -43,23 +43,28 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label={copy.label}
-      className="fixed inset-x-4 bottom-4 z-[55] rounded-2xl border border-border bg-popover p-4 shadow-elevated sm:right-6 sm:left-auto sm:max-w-md"
+      className="fixed inset-x-4 bottom-4 z-[55] rounded-xl border border-border bg-popover p-4 shadow-elevated sm:right-6 sm:left-auto sm:max-w-md"
     >
       <div className="flex items-start gap-3">
-        {/* mascot from 400px up; plain icon on the narrowest phones */}
-        <Cookie className="mt-0.5 size-5 shrink-0 text-primary min-[400px]:hidden" aria-hidden />
-        <MascotImage
-          image={botImages.cookie}
-          alt=""
-          sizes="72px"
-          className="-my-1 -ms-1 hidden w-14 shrink-0 min-[400px]:block sm:w-[72px]"
+        {/* mascot from 400px up once brand-compliant art exists; plain icon otherwise */}
+        <Cookie
+          className={`mt-0.5 size-5 shrink-0 text-primary ${mascotsOnLight ? "min-[400px]:hidden" : ""}`}
+          aria-hidden
         />
+        {mascotsOnLight && (
+          <MascotImage
+            image={botImages.cookie}
+            alt=""
+            sizes="72px"
+            className="-my-1 -ms-1 hidden w-14 shrink-0 min-[400px]:block sm:w-[72px]"
+          />
+        )}
         <div className="min-w-0 flex-1">
           <p className="text-sm text-foreground">
             {copy.text}{" "}
             <AppLink
               href={routes.cookies}
-              className="text-primary underline-offset-4 hover:underline"
+              className="font-bold text-primary underline underline-offset-4"
             >
               {copy.more}
             </AppLink>
@@ -111,7 +116,7 @@ function Toggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2">
+    <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-background px-3 py-2">
       <span className="text-sm text-foreground">{label}</span>
       <button
         type="button"
@@ -120,11 +125,11 @@ function Toggle({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
-          checked ? "bg-primary" : "bg-muted"
+          checked ? "bg-primary" : "bg-border-strong"
         }`}
       >
         <span
-          className={`absolute top-0.5 size-4 rounded-full bg-background transition-[inset-inline-start] ${
+          className={`absolute top-0.5 size-4 rounded-full bg-card transition-[inset-inline-start] ${
             checked ? "start-[18px]" : "start-0.5"
           }`}
         />

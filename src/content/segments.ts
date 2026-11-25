@@ -1,3 +1,4 @@
+import type { AgentKey } from "@/config/images";
 import type { PlanId } from "@/config/site";
 import type { TenderRow } from "./product";
 
@@ -14,6 +15,10 @@ export type Segment = {
   tagline: string;
   /** Professions listed in the marquee. */
   trades: string[];
+  /** Agent shown beside the hero window and the closing band. */
+  agent: AgentKey;
+  /** Short caption under that agent. */
+  agentLine: string;
   hero: {
     badge: string;
     title: string;
@@ -57,6 +62,8 @@ export const segments: Segment[] = [
       "Études VRD",
       "Contrôle technique",
     ],
+    agent: "redacteur",
+    agentLine: "Rédacteur reprend vos mémoires gagnés",
     hero: {
       badge: "Bureaux d'études · cabinets techniques · laboratoires",
       title: "Vos mémoires techniques, sans repartir de zéro.",
@@ -176,6 +183,8 @@ export const segments: Segment[] = [
       "Événementiel",
       "Maintenance",
     ],
+    agent: "eclaireur",
+    agentLine: "Éclaireur trie les avis de vos prestations",
     hero: {
       badge: "Sociétés de services · gros volumes d'appels d'offres",
       title: "Répondez à plus d'appels d'offres, sans y passer vos nuits.",
@@ -287,6 +296,7 @@ export const segments: Segment[] = [
 
 export const segmentPageCopy = {
   painsLabel: "Ce qui vous coûte",
+  painsNote: "Ça vous parle ?",
   painsTitle: "On connaît votre quotidien",
   painsHighlight: ["quotidien"],
   answersLabel: "Ce que fait Amnay",
@@ -309,6 +319,7 @@ export const segmentPageCopy = {
   planTitle: "La formule qui vous correspond",
   planHighlight: ["vous", "correspond"],
   planPerMonth: "/mois en annuel",
+  planTicket: "Formule conseillée",
   faqLabel: "Questions",
   faqTitle: "Vos questions",
   faqHighlight: ["questions"],

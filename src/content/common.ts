@@ -16,7 +16,7 @@ export const trialMicrocopy = `${trial.days} jours · ${trial.credits} crédits 
 export const sampleDataLabel = "Données d'exemple";
 
 export const header = {
-  homeLabel: `${site.name} by ${site.company} — accueil`,
+  homeLabel: `${site.name} — accueil`,
   openMenu: "Ouvrir le menu",
   closeMenu: "Fermer le menu",
   mainNavLabel: "Navigation principale",

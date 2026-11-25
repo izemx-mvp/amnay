@@ -1,5 +1,16 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowUp, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { useFinePointer } from "@/components/fx/hooks";
+import { PoseBot3D } from "@/components/three/Scenes";
+import { ChevronDeco } from "@/components/brand/ChevronDeco";
 import { Logo } from "@/components/brand/Logo";
 import { DemoCta, TrialCta } from "@/components/fx/Cta";
 import { AppLink } from "@/components/shared/AppLink";
@@ -14,36 +25,27 @@ const footerCta = {
   note: "14 jours · 150 crédits offerts · sans carte bancaire",
   credit: "Conçu par IZEMX",
   backToTop: "Haut de page",
+  wordmark: "AMNAY",
+  localTime: "heure locale",
 };
-
-const MASCOT_MASK = {
-  maskImage: "radial-gradient(circle at center, #000 52%, transparent 72%)",
-  WebkitMaskImage: "radial-gradient(circle at center, #000 52%, transparent 72%)",
-} as const;
 
 export function Footer() {
   const reduce = useReducedMotion();
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-navy/60">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
-      />
+    <footer className="theme-dark relative overflow-hidden">
+      {/* brand chevrons, tone on tone, at the edges and away from text */}
+      <ChevronDeco shape="up" className="absolute -end-24 -top-10 hidden w-[420px] lg:block" />
+      <ChevronDeco shape="down" className="absolute -start-28 bottom-16 hidden w-[360px] lg:block" />
 
       {/* ── CTA band ── */}
       <div className="relative mx-auto w-full max-w-7xl px-4 pt-16 sm:px-6">
-        <div className="border-light relative overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_85%_50%,oklch(0.681_0.147_238.6/0.28),transparent_60%)] p-8 sm:p-12">
-          <div aria-hidden className="blueprint-grid absolute inset-0 opacity-60" />
+        <div className="relative overflow-hidden rounded-xl border border-border bg-card p-8 sm:p-12">
           <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
             <div className="max-w-xl">
-              <p className="section-label text-[11px]">{footerCta.label}</p>
-              <h2 className="mt-3 font-display text-3xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl">
+              <p className="section-label">{footerCta.label}</p>
+              <h2 className="h2-display mt-3 text-foreground">
                 {footerCta.title}
               </h2>
               <p className="mt-3 text-muted-foreground">{footerCta.text}</p>
@@ -55,26 +57,9 @@ export function Footer() {
                   {cta.demo}
                 </DemoCta>
               </div>
-              <p className="mt-4 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
-                {footerCta.note}
-              </p>
+              <p className="type-meta mt-4 text-muted-foreground">{footerCta.note}</p>
             </div>
-                        <motion.img
-              src="/images/bot/bot-salut.webp"
-              alt="L'agent Amnay vous fait signe"
-              width={260}
-              height={260}
-              loading="lazy"
-              decoding="async"
-              style={MASCOT_MASK}
-              className="mx-auto hidden size-52 select-none md:block lg:size-64"
-              {...(reduce
-                ? {}
-                : {
-                    animate: { y: [0, -8, 0], rotate: [0, -2, 0] },
-                    transition: { duration: 5, repeat: Infinity, ease: "easeInOut" as const },
-                  })}
-            />
+            <FollowingBot />
           </div>
         </div>
       </div>
@@ -82,19 +67,20 @@ export function Footer() {
       {/* ── Main ── */}
       <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.3fr_2.4fr]">
         <div>
-          <Logo theme="dark" className="h-10 w-auto" />
-          <p className="mt-5 max-w-xs font-display text-lg leading-snug font-semibold text-foreground">
+          <Logo theme="dark" height={40} className="-ms-2" />
+          <p className="h3-card mt-5 max-w-xs text-foreground">
             {footer.promise}
           </p>
-          <p className="mt-4 text-sm font-medium text-foreground/80">{footer.solutionLine}</p>
+          {/* "Une solution IZEMX": plain text only, never a logo lockup. */}
+          <p className="mt-4 text-sm text-muted-foreground">{footer.solutionLine}</p>
 
-          <p className="mt-8 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <p className="type-label mt-8 tracking-[0.08em] text-muted-foreground uppercase">
             {footer.contactTitle}
           </p>
           <div className="mt-3 space-y-2">
             <a
               href={`mailto:${contacts.email}`}
-              className="group flex items-center gap-2.5 text-sm text-foreground transition-colors hover:text-primary-glow"
+              className="group flex min-h-11 items-center gap-2.5 text-sm text-foreground transition-colors hover:text-primary"
             >
               <span className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-foreground/[0.03] transition-colors group-hover:border-primary/40">
                 <Mail className="size-4" aria-hidden />
@@ -104,7 +90,7 @@ export function Footer() {
             {contacts.phone && (
               <a
                 href={`tel:${contacts.phone.replace(/\s/g, "")}`}
-                className="group flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="group flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 <span className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-foreground/[0.03] transition-colors group-hover:border-primary/40">
                   <Phone className="size-4" aria-hidden />
@@ -118,15 +104,15 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h3 className="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">
+              <h3 className="section-label">
                 {col.title}
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-0.5">
                 {col.links.map((l) => (
                   <li key={l.href}>
                     <AppLink
                       href={l.href}
-                      className="group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="group inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {l.label}
                       <ArrowUpRight
@@ -142,55 +128,196 @@ export function Footer() {
         </div>
       </div>
 
-      {/* ── Offices ── */}
+      {/* ── Offices: one line, three cities, live local time ── */}
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-3 sm:grid-cols-3">
-          {offices.map((o) => (
-            <div
-              key={o.city}
-              className="group flex items-start gap-3 rounded-2xl border border-border/70 bg-foreground/[0.02] p-4 transition-colors hover:border-primary/30 hover:bg-primary/[0.04]"
-            >
-              <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary-glow">
-                <MapPin className="size-4" aria-hidden />
-              </span>
-              <p className="text-sm text-muted-foreground">
-                <span className="font-mono text-[11px] tracking-[0.14em] text-foreground uppercase">
-                  {o.city}
-                </span>
-                <br />
-                {o.address}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Giant wordmark ── */}
-      <div aria-hidden className="relative mx-auto w-full max-w-7xl overflow-hidden px-4 sm:px-6">
-        <p className="pointer-events-none mt-10 -mb-[0.22em] bg-gradient-to-b from-foreground/[0.10] to-transparent bg-clip-text text-center font-display text-[clamp(5rem,22vw,18rem)] leading-none font-bold tracking-tighter text-transparent select-none">
-          Amnay
-        </p>
+        <p className="type-label tracking-[0.08em] text-muted-foreground uppercase">{footer.officesTitle}</p>
+        <OfficesLine />
       </div>
 
       {/* ── Bottom bar ── */}
-      <div className="relative border-t border-border/60 bg-navy/70">
+      <div className="relative mt-16 border-t border-border">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 sm:flex-row sm:items-center sm:px-6">
-          <p className="text-xs text-muted-foreground">{footer.copyright}</p>
+          <p className="type-meta text-muted-foreground">{footer.copyright}</p>
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground/80 uppercase">
+            <span className="type-meta text-muted-foreground">
               {footerCta.credit}
             </span>
-            <button
-              type="button"
-              onClick={toTop}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-            >
-              {footerCta.backToTop}
-              <ArrowUp className="size-3.5 transition-transform group-hover:-translate-y-0.5" aria-hidden />
-            </button>
+            <BackToTop onClick={toTop} label={footerCta.backToTop} />
           </div>
         </div>
       </div>
+
+      {/* ── Giant wordmark, letters rising in ── */}
+      <Wordmark text={footerCta.wordmark} />
     </footer>
+  );
+}
+
+/* ─────────────────────────── pieces ─────────────────────────── */
+
+/** The waving bot leans toward the cursor (desktop), floats otherwise. */
+function FollowingBot() {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const ref = useRef<HTMLDivElement>(null);
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 60, damping: 14 });
+  const sy = useSpring(py, { stiffness: 60, damping: 14 });
+  const rotateY = useTransform(sx, [-1, 1], [-18, 18]);
+  const rotateX = useTransform(sy, [-1, 1], [12, -12]);
+  const x = useTransform(sx, [-1, 1], [-10, 10]);
+  useEffect(() => {
+    if (!fine || reduce) return;
+    const onMove = (e: PointerEvent) => {
+      const r = ref.current?.getBoundingClientRect();
+      if (!r || r.bottom < 0 || r.top > window.innerHeight) return;
+      px.set(Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2))));
+      py.set(Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2))));
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [fine, reduce, px, py]);
+  return (
+    <div ref={ref} className="mx-auto hidden [perspective:700px] md:block">
+      <motion.div style={reduce ? {} : { rotateX, rotateY, x }}>
+        {/* the 3D cube waving: sits cleanly on the dark band (no image background) */}
+        <PoseBot3D pose="wave" popIn className="size-60 lg:size-80" />
+      </motion.div>
+    </div>
+  );
+}
+
+/** Local time in a city, ticking every 20 s (blank until mounted, to match SSR). */
+function useClock(tz: string) {
+  const [time, setTime] = useState<string | null>(null);
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: tz });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 20_000);
+    return () => window.clearInterval(id);
+  }, [tz]);
+  return time;
+}
+
+function OfficesLine() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="relative mt-6">
+      {/* the route between offices */}
+      <svg
+        aria-hidden
+        viewBox="0 0 1000 60"
+        preserveAspectRatio="none"
+        className="absolute inset-x-[16%] top-[13px] hidden h-14 w-[68%] overflow-visible sm:block"
+      >
+        <path
+          id="office-route"
+          d="M0 4 Q 250 54, 500 4 T 1000 4"
+          fill="none"
+          stroke="var(--primary)"
+          strokeOpacity="0.45"
+          strokeWidth="1.5"
+          strokeDasharray="5 7"
+          vectorEffect="non-scaling-stroke"
+        />
+        {!reduce && (
+          <circle r="5" fill="var(--primary)">
+            <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear">
+              <mpath href="#office-route" />
+            </animateMotion>
+          </circle>
+        )}
+      </svg>
+      <ul className="relative grid gap-8 sm:grid-cols-3">
+        {offices.map((o, i) => (
+          <motion.li
+            key={o.city}
+            className="flex flex-col sm:items-center sm:text-center"
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.12 }}
+          >
+            <Office {...o} />
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Office({ city, address, tz }: { city: string; address: string; tz: string }) {
+  const time = useClock(tz);
+  return (
+    <>
+      <span className="relative flex size-7 items-center justify-center">
+        <span className="absolute inset-0 animate-ping rounded-full bg-primary/25 [animation-duration:2.4s]" />
+        <span className="relative size-3 rounded-full border-2 border-background bg-primary ring-2 ring-primary/40" />
+      </span>
+      <p className="mt-3 text-lg font-bold text-foreground">{city}</p>
+      <p className="mt-0.5 text-2xl font-bold tabular-nums text-primary" suppressHydrationWarning>
+        {time ?? "--:--"}
+        <span className="ms-1.5 text-xs font-normal text-muted-foreground">{footerCta.localTime}</span>
+      </p>
+      <p className="mt-1 max-w-[240px] text-sm text-muted-foreground">{address}</p>
+    </>
+  );
+}
+
+/** Round "back to top" button whose ring fills with the scroll. */
+function BackToTop({ onClick, label }: { onClick: () => void; label: string }) {
+  const { scrollYProgress } = useScroll();
+  const R = 17;
+  const C = 2 * Math.PI * R;
+  const offset = useTransform(scrollYProgress, [0, 1], [C, 0]);
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="group relative inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+    >
+      <svg aria-hidden viewBox="0 0 40 40" className="absolute inset-0 size-full -rotate-90">
+        <circle cx="20" cy="20" r={R} fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="2" />
+        <motion.circle
+          cx="20"
+          cy="20"
+          r={R}
+          fill="none"
+          stroke="var(--primary)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={C}
+          style={{ strokeDashoffset: offset }}
+        />
+      </svg>
+      <ArrowUp className="size-4 transition-transform group-hover:-translate-y-0.5" aria-hidden />
+    </button>
+  );
+}
+
+/** Huge outlined wordmark across the bottom; letters rise in, fill on hover. */
+function Wordmark({ text }: { text: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <div aria-hidden className="relative -mt-2 overflow-hidden select-none">
+      <p className="group mx-auto flex max-w-7xl justify-between px-4 text-[23vw] leading-[0.8] font-bold tracking-tight sm:px-6 xl:text-[300px]">
+        {text.split("").map((ch, i) => (
+          <motion.span
+            key={i}
+            className="block translate-y-[18%] text-transparent transition-[color] duration-500 [-webkit-text-stroke:1.5px_rgba(149,188, 255,0.35)] group-hover:text-primary/15"
+            initial={reduce ? false : { y: "70%", opacity: 0 }}
+            whileInView={{ y: "18%", opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {ch}
+          </motion.span>
+        ))}
+      </p>
+    </div>
   );
 }

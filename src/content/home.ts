@@ -96,6 +96,9 @@ export const problem = {
 /** "After" contrast shown at the top of the steps teaser, right after the problem. */
 export const afterContrast = {
   line: "Avec Amnay, votre agent lit les dossiers à votre place.",
+  sub: "Il veille chaque matin, lit les dossiers qui comptent et prépare votre réponse. Vous gardez la décision et la signature.",
+  points: ["Veille quotidienne notée sur 100", "Dossier lu, chaque réponse sourcée", "Mémoire rédigé dans votre style"],
+  cue: "Voici comment, en quatre temps",
 };
 
 export const stepsTeaser = {

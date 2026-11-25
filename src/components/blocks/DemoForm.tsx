@@ -78,7 +78,7 @@ export function DemoForm({
                 {contextLabels.map((l) => (
                   <li
                     key={l}
-                    className="rounded-full bg-primary/12 px-3 py-1 font-mono text-[11px] text-primary"
+                    className="rounded-md bg-secondary px-3 py-1 text-xs font-bold text-foreground"
                   >
                     {l}
                   </li>
@@ -155,7 +155,7 @@ export function DemoForm({
             />
 
             {slot && (
-              <p className="font-mono text-xs text-primary">
+              <p className="text-xs text-accent-ink">
                 {fill(bookingCopy.slotChosen, { slot })}
               </p>
             )}
@@ -180,7 +180,7 @@ export function BookingArea({
 }) {
   if (urls.demoBookingUrl) {
     return (
-      <div className="border-light overflow-hidden rounded-2xl bg-background/50">
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
         <iframe
           src={urls.demoBookingUrl}
           title={bookingCopy.iframeTitle}
@@ -233,17 +233,17 @@ function MockCalendar({
   }, [month, day]);
 
   return (
-    <div className="border-light rounded-2xl bg-background/50 p-5 backdrop-blur-sm">
+    <div className="rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-display font-semibold whitespace-nowrap text-foreground capitalize">
+        <p className="font-bold whitespace-nowrap text-foreground capitalize">
           {month?.label ?? " "}
         </p>
-        <p className="flex items-center gap-1.5 font-mono text-[11px] text-primary">
+        <p className="flex items-center gap-1.5 text-xs text-accent-ink">
           <Clock className="size-3" aria-hidden />
           {bookingCopy.tagline}
         </p>
       </div>
-      <div className="mt-4 grid grid-cols-7 gap-1 text-center font-mono text-[10px] text-muted-foreground">
+      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
         {bookingCopy.weekdays.map((w, i) => (
           <span key={i}>{w}</span>
         ))}
@@ -265,10 +265,10 @@ function MockCalendar({
             }}
             aria-pressed={day === d}
             className={cn(
-              "aspect-square rounded-lg text-xs transition-colors",
-              !open && "text-muted-foreground/30",
-              open && day !== d && "text-foreground hover:bg-primary/10",
-              day === d && "bg-primary font-semibold text-primary-foreground shadow-glow",
+              "aspect-square min-h-11 rounded-lg text-sm transition-colors disabled:cursor-not-allowed",
+              !open && "text-muted-foreground line-through",
+              open && day !== d && "font-bold text-foreground hover:bg-secondary",
+              day === d && "bg-primary font-bold text-primary-foreground",
             )}
           >
             {d}
@@ -283,10 +283,10 @@ function MockCalendar({
             aria-pressed={slot === s}
             onClick={() => onSlot(slot === s ? null : s)}
             className={cn(
-              "rounded-full border px-3 py-1.5 font-mono text-xs transition-colors",
+              "type-label min-h-11 rounded-lg border px-3 py-1.5 transition-colors",
               slot === s
-                ? "border-primary bg-primary/15 text-foreground"
-                : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-input bg-card text-foreground hover:border-primary",
             )}
           >
             {s}

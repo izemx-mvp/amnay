@@ -36,9 +36,9 @@ export const contacts: { email: string; phone: string; whatsapp: string } = {
 };
 
 export const offices = [
-  { city: "Paris", address: "78 av. Champs-Élysées, Bureau 326, 75008" },
-  { city: "Casablanca", address: "96 Bd Anfa, Rés. Printemps d'Anfa" },
-  { city: "Dubai", address: "IFZA Business Park, DDP Dubai Silicon Oasis" },
+  { city: "Paris", address: "78 av. Champs-Élysées, Bureau 326, 75008", tz: "Europe/Paris" },
+  { city: "Casablanca", address: "96 Bd Anfa, Rés. Printemps d'Anfa", tz: "Africa/Casablanca" },
+  { city: "Dubai", address: "IFZA Business Park, DDP Dubai Silicon Oasis", tz: "Asia/Dubai" },
 ] as const;
 
 /* ───────────────────────────────── Plans ───────────────────────────────── */

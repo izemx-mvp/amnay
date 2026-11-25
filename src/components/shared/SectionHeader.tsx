@@ -14,7 +14,7 @@ type SectionHeaderProps = SectionHeading & {
   children?: ReactNode;
 };
 
-/** Mono index label ("02 — LE PROBLÈME") + H2 revealed word by word. */
+/** Index label ("02 — LE PROBLÈME") + H2 revealed word by word. */
 export function SectionHeader({
   index,
   label,
@@ -26,7 +26,7 @@ export function SectionHeader({
   return (
     <div className={cn("max-w-3xl", className)}>
       <p className="section-label flex items-center gap-3">
-        <span className="h-px w-8 bg-gradient-to-r from-transparent to-primary" aria-hidden />
+        <span className="h-0.5 w-8 bg-current" aria-hidden />
         {index ? `${index} — ${label}` : label}
       </p>
       <RevealWords
