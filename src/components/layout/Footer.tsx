@@ -153,7 +153,6 @@ export function Footer() {
   );
 }
 
-/* ─────────────────────────── pieces ─────────────────────────── */
 
 /** The waving bot leans toward the cursor (desktop), floats otherwise. */
 function FollowingBot() {
