@@ -53,6 +53,7 @@ function renderVisual(visual: MenuVisual) {
         </span>
       );
     case "server":
+    case "groups":
       return (
         <span className="flex w-full flex-col justify-center gap-1">
           {[0, 1, 2].map((i) => (
@@ -100,6 +101,42 @@ function renderVisual(visual: MenuVisual) {
               )}
             />
           ))}
+        </span>
+      );
+    case "suppliers":
+      // a price schedule: item lines, one priced cell highlighted
+      return (
+        <span className="flex w-full flex-col gap-1">
+          <span className="h-1.5 w-full rounded-sm bg-foreground/[0.08]" />
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="flex items-center gap-1">
+              <span className={cn(bar, "h-1 flex-1")} />
+              <span
+                className={cn(
+                  "h-2 w-4 rounded-[2px] border",
+                  i === 1 ? "border-primary/60 bg-primary/40" : "border-border bg-foreground/[0.06]",
+                )}
+              />
+            </span>
+          ))}
+        </span>
+      );
+    case "works":
+      // a building going up beside a crane
+      return (
+        <span className="relative w-full">
+          <svg viewBox="0 0 64 40" className="size-full">
+            <path d="M2 38 H62" className="stroke-foreground/20" strokeWidth="1" />
+            <rect x="8" y="22" width="22" height="16" rx="1" className="fill-foreground/10" />
+            <rect x="8" y="14" width="14" height="8" rx="1" className="fill-primary/40" />
+            <path
+              d="M46 38 V6 M38 6 H60 M56 6 V16"
+              fill="none"
+              className="stroke-primary"
+              strokeWidth="1.5"
+            />
+            <rect x="53" y="16" width="6" height="4" rx="0.5" className="fill-success" />
+          </svg>
         </span>
       );
     case "blog":

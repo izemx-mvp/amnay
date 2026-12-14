@@ -73,9 +73,9 @@ export const comparatorCopy = {
   perMonth: "MAD / mois",
   modes: { charged: "Chargé d'AO", consultant: "Consultant" },
   chargedLabel: "Salaire mensuel brut",
-  consultantLabel: "Coût par dossier",
+  consultantLabel: "Coût estimé par dossier",
   dossiersLabel: "Dossiers par mois",
-  savingsLabel: "MAD économisés par an",
+  savingsLabel: "MAD de temps et de coûts économisés par an",
   amnayNote: "Pro en annuel, mensualisé",
 } as const;
 

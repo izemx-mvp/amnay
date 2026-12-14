@@ -23,6 +23,7 @@ import {
   finalCta,
   foundersTeaser,
   hero,
+  homeAudiences,
   homeMeta,
   pricingSummary,
   proofsSection,
@@ -30,7 +31,6 @@ import {
   stepsTeaser,
 } from "@/content/home";
 import { categories } from "@/content/product";
-import { segments } from "@/content/segments";
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
@@ -61,7 +61,11 @@ function Home() {
         <AgentsPipeline heading={agentsTeaser} link={agentsTeaser.link} />
       </GuideStop>
       <GuideStop id="segments">
-        <SegmentTiles heading={segmentTiles} segments={segments} linkLabel={segmentTiles.linkLabel} />
+        <SegmentTiles
+          heading={segmentTiles}
+          audiences={homeAudiences}
+          closing={segmentTiles.closing}
+        />
       </GuideStop>
       <GuideStop id="calcul">
         <CostComparator heading={comparatorSection} />

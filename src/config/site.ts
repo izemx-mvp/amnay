@@ -235,15 +235,17 @@ export const payment = {
 /* ─────────────────────────────── Comparator ─────────────────────────────── */
 
 export const comparator = {
-  charged: { min: 8000, max: 15000, step: 500, default: 12000 },
+  /** Monthly salary of a chargé d'AO, from Moroccan job ads. */
+  charged: { min: 6000, max: 12000, step: 500, default: 8000 },
+  /** Estimate only: no public data on consultant fees. */
   consultant: {
-    min: 5000,
-    max: 25000,
+    min: 2000,
+    max: 15000,
     step: 500,
-    default: 12000,
+    default: 5000,
     dossiersMin: 1,
     dossiersMax: 6,
-    dossiersDefault: 2,
+    dossiersDefault: 1,
   },
   /** Pro on annual billing, per month. */
   amnayMonthly: Math.round(getPlan("pro").yearly / 12),

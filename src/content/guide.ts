@@ -42,7 +42,7 @@ export const guideStops: Record<string, GuideStopContent> = {
   // the agents section already shows the 7 agents: the guide steps aside
   agents: { say: "", pose: "idle", side: "right", hidden: true },
   segments: {
-    say: "Bureau d'études ou société de services ? J'ai une page pour vous.",
+    say: "Études, services, fournitures ou travaux ? J'ai une page pour vous.",
     pose: "wave",
     side: "right",
   },
@@ -156,20 +156,21 @@ export const guideStops: Record<string, GuideStopContent> = {
     side: "left",
   },
 
-  /* ── segment pages (/bureaux-etudes, /societes-de-services) ── */
-  "s-douleurs": {
-    say: "Je connais ces piles de dossiers. Regardez ce que j'en fais.",
-    pose: "confused",
+  /* ── segment pages: one stop per signature section ("s-" + section key, see content/segments) ── */
+  // /bureaux-etudes
+  "s-grille": {
+    say: "Choisissez un critère, je vous montre la page du CPS.",
+    pose: "judge",
     side: "right",
   },
-  "s-reponses": {
-    say: "Faites défiler : je détecte, je lis, je juge, je rédige.",
-    pose: "scan",
+  "s-profils": {
+    say: "Il manque un géotechnicien ? Je l'ai vu avant vous.",
+    pose: "read",
     side: "left",
   },
-  "s-preuves": {
-    say: "Tout ce que j'affirme renvoie à la page du document.",
-    pose: "read",
+  "s-planning": {
+    say: "Le planning se trace tout seul. Vous n'avez plus qu'à l'ajuster.",
+    pose: "write",
     side: "right",
   },
   "s-memoire": {
@@ -177,10 +178,63 @@ export const guideStops: Record<string, GuideStopContent> = {
     pose: "write",
     side: "left",
   },
-  "s-calcul": {
+  // /societes-de-services
+  "s-entonnoir": {
+    say: "Mille avis à l'entrée, une poignée à la sortie. C'est mon tri.",
+    pose: "scan",
+    side: "right",
+  },
+  "s-prix-contexte": {
+    say: "Faites glisser votre prix, je vous dis où il tombe.",
+    pose: "judge",
+    side: "left",
+  },
+  "s-coffre-fort": {
+    say: "Une attestation expire bientôt ? Je préviens à J-30.",
+    pose: "read",
+    side: "right",
+  },
+  "s-comparateur": {
     say: "Bougez le curseur, le calcul se fait tout seul.",
     pose: "judge",
+    side: "left",
+  },
+  // /fournisseurs-distributeurs
+  "s-bordereau": {
+    say: "Article par article, je compare avec vos fiches.",
+    pose: "read",
     side: "right",
+  },
+  "s-catalogue": {
+    say: "Choisissez une famille, je sors les bons AO.",
+    pose: "scan",
+    side: "left",
+  },
+  "s-prix-articles": {
+    say: "Votre prix face aux prix attribués. Plus de chiffrage à l'aveugle.",
+    pose: "judge",
+    side: "right",
+  },
+  // /travaux-btp
+  "s-pieces": {
+    say: "Passez sur « Avec Amnay » : plus rien ne manque.",
+    pose: "thumbsUp",
+    side: "right",
+  },
+  "s-calendrier": {
+    say: "La visite est obligatoire. Je vous la rappelle trois fois.",
+    pose: "wave",
+    side: "left",
+  },
+  "s-cautions": {
+    say: "Avant de déposer, regardez ce qu'il reste sur votre ligne.",
+    pose: "judge",
+    side: "right",
+  },
+  "s-cps": {
+    say: "176 pages ? Choisissez une ligne, j'ouvre la bonne page.",
+    pose: "read",
+    side: "left",
   },
   "s-formule": {
     say: "Celle-ci vous ira comme un gant.",

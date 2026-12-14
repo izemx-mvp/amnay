@@ -35,3 +35,16 @@ export function useTicker(active: boolean, ms: number, onTick: () => void) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, ms]);
 }
+
+/** True when the media query matches (false during SSR and on first paint). */
+export function useMedia(query: string) {
+  const [match, setMatch] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const on = () => setMatch(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, [query]);
+  return match;
+}

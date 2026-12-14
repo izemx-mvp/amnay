@@ -16,6 +16,8 @@ export const routes = {
   webinar: "/webinaire",
   studies: "/bureaux-etudes",
   services: "/societes-de-services",
+  suppliers: "/fournisseurs-distributeurs",
+  works: "/travaux-btp",
   legalNotice: "/mentions-legales",
   terms: "/conditions-generales",
   privacy: "/politique-de-confidentialite",
@@ -24,7 +26,17 @@ export const routes = {
 
 /** Mini visual drawn in each mega-menu entry. */
 export type MenuVisual =
-  "features" | "agents" | "server" | "studies" | "services" | "blog" | "webinar" | "faq";
+  | "features"
+  | "agents"
+  | "server"
+  | "studies"
+  | "services"
+  | "suppliers"
+  | "works"
+  | "groups"
+  | "blog"
+  | "webinar"
+  | "faq";
 
 export type MenuEntry = {
   label: string;
@@ -80,6 +92,24 @@ export const mainNav: NavItem[] = [
         description: "Informatique, nettoyage, gardiennage, formation, restauration…",
         visual: "services",
       },
+      {
+        label: "Fournisseurs et distributeurs",
+        href: routes.suppliers,
+        description: "Médical, informatique, fournitures, agroalimentaire, équipements.",
+        visual: "suppliers",
+      },
+      {
+        label: "Travaux et BTP",
+        href: routes.works,
+        description: "Bâtiment, voirie, assainissement, génie civil, second œuvre.",
+        visual: "works",
+      },
+      {
+        label: "Grands comptes",
+        href: routes.enterprise,
+        description: "Plusieurs équipes, auto-hébergé, vos données chez vous.",
+        visual: "groups",
+      },
     ],
   },
   { kind: "link", label: "Tarifs", href: routes.pricing },
@@ -126,6 +156,9 @@ export const footerColumns = [
     links: [
       { label: "Bureaux d'études", href: routes.studies },
       { label: "Sociétés de services", href: routes.services },
+      { label: "Fournisseurs et distributeurs", href: routes.suppliers },
+      { label: "Travaux et BTP", href: routes.works },
+      { label: "Grands comptes", href: routes.enterprise },
       { label: "Réserver une démo", href: routes.demo },
     ],
   },

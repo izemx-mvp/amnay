@@ -20,6 +20,7 @@ import { Route as SiteDemoRouteImport } from './routes/_site/demo'
 import { Route as SiteEntrepriseRouteImport } from './routes/_site/entreprise'
 import { Route as SiteFaqRouteImport } from './routes/_site/faq'
 import { Route as SiteFonctionnalitesRouteImport } from './routes/_site/fonctionnalites'
+import { Route as SiteLabOrbRouteImport } from './routes/_site/lab-orb'
 import { Route as SiteMentionsLegalesRouteImport } from './routes/_site/mentions-legales'
 import { Route as SiteOffreFondateursRouteImport } from './routes/_site/offre-fondateurs'
 import { Route as SitePolitiqueDeConfidentialiteRouteImport } from './routes/_site/politique-de-confidentialite'
@@ -81,6 +82,11 @@ const SiteFonctionnalitesRoute = SiteFonctionnalitesRouteImport.update({
   path: '/fonctionnalites',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteLabOrbRoute = SiteLabOrbRouteImport.update({
+  id: '/lab-orb',
+  path: '/lab-orb',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteMentionsLegalesRoute = SiteMentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/entreprise': typeof SiteEntrepriseRoute
   '/faq': typeof SiteFaqRoute
   '/fonctionnalites': typeof SiteFonctionnalitesRoute
+  '/lab-orb': typeof SiteLabOrbRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
   '/offre-fondateurs': typeof SiteOffreFondateursRoute
   '/politique-de-confidentialite': typeof SitePolitiqueDeConfidentialiteRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/entreprise': typeof SiteEntrepriseRoute
   '/faq': typeof SiteFaqRoute
   '/fonctionnalites': typeof SiteFonctionnalitesRoute
+  '/lab-orb': typeof SiteLabOrbRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
   '/offre-fondateurs': typeof SiteOffreFondateursRoute
   '/politique-de-confidentialite': typeof SitePolitiqueDeConfidentialiteRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/_site/entreprise': typeof SiteEntrepriseRoute
   '/_site/faq': typeof SiteFaqRoute
   '/_site/fonctionnalites': typeof SiteFonctionnalitesRoute
+  '/_site/lab-orb': typeof SiteLabOrbRoute
   '/_site/mentions-legales': typeof SiteMentionsLegalesRoute
   '/_site/offre-fondateurs': typeof SiteOffreFondateursRoute
   '/_site/politique-de-confidentialite': typeof SitePolitiqueDeConfidentialiteRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/entreprise'
     | '/faq'
     | '/fonctionnalites'
+    | '/lab-orb'
     | '/mentions-legales'
     | '/offre-fondateurs'
     | '/politique-de-confidentialite'
@@ -205,6 +215,7 @@ export interface FileRouteTypes {
     | '/entreprise'
     | '/faq'
     | '/fonctionnalites'
+    | '/lab-orb'
     | '/mentions-legales'
     | '/offre-fondateurs'
     | '/politique-de-confidentialite'
@@ -224,6 +235,7 @@ export interface FileRouteTypes {
     | '/_site/entreprise'
     | '/_site/faq'
     | '/_site/fonctionnalites'
+    | '/_site/lab-orb'
     | '/_site/mentions-legales'
     | '/_site/offre-fondateurs'
     | '/_site/politique-de-confidentialite'
@@ -318,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteFonctionnalitesRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/lab-orb': {
+      id: '/_site/lab-orb'
+      path: '/lab-orb'
+      fullPath: '/lab-orb'
+      preLoaderRoute: typeof SiteLabOrbRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/mentions-legales': {
       id: '/_site/mentions-legales'
       path: '/mentions-legales'
@@ -389,6 +408,7 @@ interface SiteRouteChildren {
   SiteEntrepriseRoute: typeof SiteEntrepriseRoute
   SiteFaqRoute: typeof SiteFaqRoute
   SiteFonctionnalitesRoute: typeof SiteFonctionnalitesRoute
+  SiteLabOrbRoute: typeof SiteLabOrbRoute
   SiteMentionsLegalesRoute: typeof SiteMentionsLegalesRoute
   SiteOffreFondateursRoute: typeof SiteOffreFondateursRoute
   SitePolitiqueDeConfidentialiteRoute: typeof SitePolitiqueDeConfidentialiteRoute
@@ -407,6 +427,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteEntrepriseRoute: SiteEntrepriseRoute,
   SiteFaqRoute: SiteFaqRoute,
   SiteFonctionnalitesRoute: SiteFonctionnalitesRoute,
+  SiteLabOrbRoute: SiteLabOrbRoute,
   SiteMentionsLegalesRoute: SiteMentionsLegalesRoute,
   SiteOffreFondateursRoute: SiteOffreFondateursRoute,
   SitePolitiqueDeConfidentialiteRoute: SitePolitiqueDeConfidentialiteRoute,

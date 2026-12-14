@@ -1,0 +1,172 @@
+import type { Segment } from "./types";
+
+export const societesDeServices: Segment = {
+  slug: "societes-de-services",
+  name: "Sociétés de services",
+  tagline:
+    "Informatique, nettoyage, gardiennage, formation, restauration, impression, événementiel.",
+  trades: [
+    "Informatique",
+    "Nettoyage",
+    "Gardiennage",
+    "Formation",
+    "Restauration",
+    "Impression",
+    "Événementiel",
+    "Maintenance",
+  ],
+  agent: "eclaireur",
+  agentLine: "Éclaireur trie les avis de vos prestations",
+  hero: {
+    badge: "Sociétés de services · gros volumes d'appels d'offres",
+    title: "Répondez à plus d'appels d'offres, sans y passer vos nuits.",
+    titleHighlight: ["plus", "d'appels"],
+    subtitle:
+      "Amnay trie chaque jour les AO de vos prestations, vérifie votre éligibilité, lit les bordereaux de prix et prépare le dossier administratif. Vous ne travaillez que ceux que vous pouvez gagner.",
+    windowTitle: "app.amnay — Veille · Services",
+    rows: [
+      {
+        score: 93,
+        ref: "22/2026/NET",
+        title: "Nettoyage des locaux administratifs",
+        buyer: "Collectivité territoriale",
+        deadlineDays: 12,
+      },
+      {
+        score: 87,
+        ref: "09/2026/IT",
+        title: "Assistance technique informatique",
+        buyer: "Acheteur public — national",
+        deadlineDays: 9,
+      },
+      {
+        score: 84,
+        ref: "31/2026/GAR",
+        title: "Gardiennage et surveillance de sites",
+        buyer: "Établissement public",
+        deadlineDays: 15,
+      },
+      {
+        score: 72,
+        ref: "05/2026/FOR",
+        title: "Formation du personnel administratif",
+        buyer: "Direction régionale",
+        deadlineDays: 8,
+      },
+      {
+        score: 61,
+        ref: "18/2026/RES",
+        title: "Restauration collective",
+        buyer: "Acheteur public — provincial",
+        deadlineDays: 5,
+      },
+    ],
+    statusLines: [
+      "Éclaireur trie 1 240 avis… 9 retenus",
+      "Lecteur lit le bordereau des prix… 46 lignes",
+      "Juge vérifie l'éligibilité… attestation CNSS",
+      "Greffier pré-remplit la déclaration sur l'honneur…",
+    ],
+    sequence: {
+      readerFile: "BPDE_22_2026_NET.pdf",
+      readerPages: 64,
+      readerStopPage: 18,
+      score: 93,
+      facts: ["CNSS à jour", "Caution 8 000 MAD", "J-12"],
+    },
+  },
+  sections: [
+    {
+      key: "entonnoir",
+      heading: {
+        label: "Volume",
+        title: "L'entonnoir de la semaine",
+        highlight: ["L'entonnoir"],
+        lead: "Des centaines d'avis par semaine, quelques-uns pour vous. Choisissez une prestation : Amnay garde ceux de vos zones, les note sur 100, et vous ne travaillez que les meilleurs.",
+      },
+      switchLabel: "Prestation",
+      stages: [
+        "Avis publiés cette semaine",
+        "Dans vos prestations et vos régions",
+        "Score de 70 ou plus",
+        "Ceux que vous travaillez",
+      ],
+      services: [
+        { name: "Nettoyage", counts: [1240, 64, 14, 5] },
+        { name: "Gardiennage", counts: [1240, 38, 9, 3] },
+        { name: "Informatique", counts: [1240, 52, 11, 4] },
+        { name: "Restauration", counts: [1240, 27, 6, 2] },
+        { name: "Formation", counts: [1240, 33, 8, 3] },
+      ],
+    },
+    {
+      key: "prix-contexte",
+      heading: {
+        label: "Prix",
+        title: "Le prix en contexte",
+        highlight: ["contexte"],
+        lead: "Les prix d'attribution passés d'un lot comparable, année par année. Placez votre prix : vous voyez tout de suite où il tombe.",
+      },
+      lot: "Nettoyage des locaux administratifs · lot unique",
+      unit: "MAD HT / an",
+      yourPriceLabel: "Votre prix",
+      legend: { range: "Min – max attribués", median: "Médiane", yours: "Votre prix" },
+      verdicts: {
+        below: "Sous le plus bas prix attribué en {year} : vérifiez votre marge.",
+        low: "Entre le minimum et la médiane {year} : prix compétitif.",
+        high: "Entre la médiane et le maximum {year} : à justifier par la qualité.",
+        above: "Au-dessus du plus haut prix attribué en {year} : peu de chances.",
+      },
+      years: [
+        { year: "2022", min: 410000, median: 520000, max: 690000 },
+        { year: "2023", min: 430000, median: 545000, max: 720000 },
+        { year: "2024", min: 450000, median: 575000, max: 760000 },
+        { year: "2025", min: 470000, median: 600000, max: 780000 },
+      ],
+      price: { min: 350000, max: 850000, step: 5000, default: 560000 },
+    },
+    {
+      key: "coffre-fort",
+      heading: {
+        label: "Coffre-fort",
+        title: "Le coffre-fort et ses échéances",
+        highlight: ["échéances"],
+        lead: "Vos pièces administratives, leurs dates d'expiration et un rappel 30 jours avant. Une attestation expirée suffit à écarter un dossier.",
+      },
+      todayLabel: "Aujourd'hui",
+      horizonLabel: "+ 12 mois",
+      horizonDays: 365,
+      reminderDays: 30,
+      labels: {
+        expiresIn: "Expire dans {n} j",
+        reminderSent: "Rappel J-30 envoyé",
+        reminderPlanned: "Rappel J-30 dans {n} j",
+        renew: "À renouveler",
+        ok: "À jour",
+      },
+      docs: [
+        { name: "Attestation CNSS", short: "CNSS", days: 22, startDays: 48 },
+        { name: "Attestation fiscale", short: "Fiscale", days: 96 },
+        { name: "Responsabilité civile", short: "RC", days: 158 },
+        { name: "Assurance accidents du travail", short: "AT", days: 231 },
+        { name: "Attestations de références", short: "Réf.", days: 312 },
+      ],
+    },
+    {
+      key: "comparateur",
+      heading: {
+        label: "Comparateur",
+        title: "Faites le calcul vous-même",
+        highlight: ["calcul"],
+      },
+    },
+  ],
+  recommendedPlans: ["pro", "business"],
+  planReason:
+    "Pro pour une équipe qui répond chaque semaine ; Business au-delà, avec 15 membres et des profils de veille illimités.",
+  faqIds: ["virement", "cher", "credit", "maroc-business"],
+  closing: {
+    title: "Ne travaillez que les AO que vous pouvez gagner",
+    highlight: ["pouvez", "gagner"],
+  },
+};

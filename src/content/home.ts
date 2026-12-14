@@ -3,6 +3,7 @@ import { frNumber } from "@/lib/format";
 import { cta, trialMicrocopy } from "./common";
 import { routes } from "./navigation";
 import { tenderRows } from "./product";
+import { segments } from "./segments";
 
 /** "/" — the hub page. Section order lives in routes/_site/index.tsx. */
 
@@ -127,10 +128,29 @@ export const agentsTeaser = {
 export const segmentTiles = {
   index: "06",
   label: "Pour qui",
-  title: "Pensé pour deux métiers qui répondent souvent",
-  highlight: ["deux", "métiers"],
-  linkLabel: "Voir la page dédiée",
+  title: "Pour toute entreprise qui répond aux marchés publics",
+  highlight: ["toute", "entreprise"],
+  closing:
+    "Votre métier n'est pas dans la liste ? Amnay s'adapte à tout secteur : vous choisissez vos métiers, vos régions et vos montants.",
 };
+
+/**
+ * "Pour qui" tiles: every entry of `segments` (each has its own page), plus
+ * Grands comptes, which has no segment page and links to the enterprise offer.
+ * Keep Grands comptes out of `segments`: that array generates landing pages.
+ */
+export const homeAudiences = {
+  segments,
+  segmentLinkLabel: "Voir la page dédiée",
+  enterprise: {
+    name: "Grands comptes",
+    line: "Plusieurs équipes, auto-hébergé, vos données chez vous.",
+    href: routes.enterprise,
+    linkLabel: "Découvrir l'offre entreprise",
+  },
+};
+
+export type HomeAudiences = typeof homeAudiences;
 
 export const comparatorSection = {
   index: "07",
