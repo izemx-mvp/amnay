@@ -18,9 +18,12 @@ export type ImageAsset = {
   width: number;
   height: number;
   alt: string;
+  /** Looping animation of the same art, laid over the still (see LoopVideo). */
+  video?: { src: string; className?: string };
 };
 
 const DIR = "/images";
+const VIDEO_DIR = "/videos";
 
 export const heroImages = {
   desktop: {
@@ -28,6 +31,7 @@ export const heroImages = {
     width: 1672,
     height: 941,
     alt: "Dirigeant détendu pendant que l'agent Amnay analyse les appels d'offres",
+    video: { src: `${VIDEO_DIR}/amnay-hero-video.mp4` },
   },
   mobile: {
     src: `${DIR}/hero/hero-duo-desk-mobile.webp`,
@@ -43,12 +47,18 @@ export const sceneImages = {
     width: 1679,
     height: 937,
     alt: "Dirigeant submergé par les dossiers d'appels d'offres",
+    video: { src: `${VIDEO_DIR}/amnay-prblm-video.mp4` },
   },
   fondateurs: {
     src: `${DIR}/scenes/scene-fondateurs-pass.webp`,
     width: 1451,
     height: 1084,
     alt: "Dirigeant tenant son pass Fondateurs, l'agent Amnay souriant à ses côtés",
+    // square clip over a 4:3 still: placed so the characters line up, edges softened
+    video: {
+      src: `${VIDEO_DIR}/amnay-fondateur-offer-video.mp4`,
+      className: "-top-[2%] left-[13%] h-[97%] w-[72.5%] mask-video-soft",
+    },
   },
 } as const satisfies Record<string, ImageAsset>;
 
@@ -69,6 +79,15 @@ export const botImages = Object.fromEntries(
   ]),
 ) as Record<BotPose, ImageAsset>;
 
+/** "Fonctionnement" section: the bot waving. The still is the clip's first frame. */
+export const fonctionnementImage: ImageAsset & { video: { src: string } } = {
+  src: `${DIR}/bot/bot-salut-video.webp`,
+  width: 700,
+  height: 700,
+  alt: BOT_ALTS.salut,
+  video: { src: `${VIDEO_DIR}/amnay-fonctonnement-hi-video.mp4` },
+};
+
 export type AgentKey =
   "eclaireur" | "lecteur" | "juge" | "redacteur" | "greffier" | "analyste" | "vigie";
 
@@ -80,6 +99,16 @@ const AGENT_ALTS: Record<AgentKey, string> = {
   greffier: "Agent Greffier d'Amnay avec un dossier scellé et un tampon « validé »",
   analyste: "Agent Analyste d'Amnay avec une loupe, entouré de graphiques",
   vigie: "Agent Vigie d'Amnay avec un phare et une cloche d'alerte",
+};
+
+const AGENT_VIDEOS: Record<AgentKey, string> = {
+  eclaireur: "amnay-eclaireur-video.mp4",
+  lecteur: "amnay-lecteur-video.mp4",
+  juge: "amnay-juge-video.mp4",
+  redacteur: "amnay-redacteur-video.mp4",
+  greffier: "amnay-greffier-video.mp4",
+  analyste: "amnay-analyst-video.mp4",
+  vigie: "amnay-vigie-video.mp4",
 };
 
 /** "Éclaireur" → "eclaireur": agent names map to keys by stripping accents. */
@@ -95,5 +124,11 @@ export function agentKey(name: string): AgentKey | undefined {
 export function agentImage(keyOrName: string): ImageAsset | undefined {
   const key = agentKey(keyOrName);
   if (!key) return undefined;
-  return { src: `${DIR}/agents/agent-${key}.webp`, width: 900, height: 900, alt: AGENT_ALTS[key] };
+  return {
+    src: `${DIR}/agents/agent-${key}.webp`,
+    width: 900,
+    height: 900,
+    alt: AGENT_ALTS[key],
+    video: { src: `${VIDEO_DIR}/${AGENT_VIDEOS[key]}` },
+  };
 }

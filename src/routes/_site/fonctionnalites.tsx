@@ -21,6 +21,7 @@ import {
   TenderSheetMockup,
   WizardMockup,
 } from "@/components/sections/features/Mockups";
+import { LoopVideo } from "@/components/shared/LoopVideo";
 import { agentImage, type AgentKey } from "@/config/images";
 import { cta } from "@/content/common";
 import { agents } from "@/content/product";
@@ -349,7 +350,7 @@ function AgentBadge({ agent, side }: { agent: AgentKey; side: "left" | "right" }
       transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.35 }}
     >
       <motion.div
-        className="theme-dark size-24 overflow-hidden rounded-full border-2 border-[#95bcff]/40 shadow-elevated sm:size-28"
+        className="theme-dark relative size-24 overflow-hidden rounded-full border-2 border-[#95bcff]/40 shadow-elevated sm:size-28"
         animate={reduce ? {} : { y: [0, -6, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -362,6 +363,7 @@ function AgentBadge({ agent, side }: { agent: AgentKey; side: "left" | "right" }
           decoding="async"
           className="size-full scale-[1.35] object-cover"
         />
+        {img.video && <LoopVideo src={img.video.src} className="scale-[1.35]" />}
       </motion.div>
       {name && (
         <span className="type-label rounded-md bg-foreground px-2 py-0.5 text-background shadow-elevated">

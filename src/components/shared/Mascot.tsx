@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { BotPose } from "@/components/three/AmnayBot";
 import { PoseBot3D } from "@/components/three/Scenes";
+import { LoopVideo } from "@/components/shared/LoopVideo";
 import type { ImageAsset } from "@/config/images";
 import { cn } from "@/lib/utils";
 
@@ -98,6 +99,7 @@ export function SceneImage({
         draggable={false}
         className={cn("block h-auto w-full select-none", imgClassName)}
       />
+      {image.video && <LoopVideo src={image.video.src} className={image.video.className} />}
       {vignette && (
         <span
           aria-hidden

@@ -565,6 +565,24 @@
   mask-image: radial-gradient(circle at center, #000 55%, transparent 75%);
   -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 75%);
 }
+/* Waving bot clip: its studio backdrop is a darker grey than the page. Lift it to
+   the page tone and melt it before it reaches the edges of the box. */
+@utility bot-clip-on-light {
+  filter: brightness(1.16) saturate(0.8);
+  mask-image: radial-gradient(circle closest-side at center, #000 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle closest-side at center, #000 70%, transparent 100%);
+}
+/* Clip laid over a slightly larger still of the same scene: thin soft edges. */
+@utility mask-video-soft {
+  mask-image:
+    linear-gradient(to right, transparent, #000 4%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 4%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+}
 /* Home hero illustration: on desktop it melts into the dark hero on the left
    (behind the copy) and at the top and bottom. */
 @media (min-width: 1024px) {

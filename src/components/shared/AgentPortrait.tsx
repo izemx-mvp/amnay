@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { LoopVideo } from "@/components/shared/LoopVideo";
 import { agentImage, type AgentKey } from "@/config/images";
 import { cn } from "@/lib/utils";
 
@@ -43,24 +44,26 @@ export function AgentPortrait({
     >
       <div className="relative aspect-square w-full">
         <AnimatePresence initial={false}>
-          <motion.img
+          <motion.div
             key={agent}
-            src={img.src}
-            width={img.width}
-            height={img.height}
-            alt={img.alt}
-            loading={priority ? "eager" : "lazy"}
-            decoding="async"
-            draggable={false}
-            className={cn(
-              "absolute inset-0 size-full object-cover select-none",
-              frame === "bare" && "mix-blend-lighten",
-            )}
+            className={cn("absolute inset-0", frame === "bare" && "mask-edge-soft mix-blend-lighten")}
             initial={reduce ? false : { opacity: 0, scale: 0.94, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.04, y: -6 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          />
+          >
+            <img
+              src={img.src}
+              width={img.width}
+              height={img.height}
+              alt={img.alt}
+              loading={priority ? "eager" : "lazy"}
+              decoding="async"
+              draggable={false}
+              className="size-full object-cover select-none"
+            />
+            {img.video && <LoopVideo src={img.video.src} />}
+          </motion.div>
         </AnimatePresence>
       </div>
       {caption && (

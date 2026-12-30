@@ -10,6 +10,7 @@ import {
 import { ScanLine, ShieldCheck } from "lucide-react";
 import { FloatingPaper } from "@/components/fx/Paper";
 import { useFinePointer, useLoop, useTicker } from "@/components/fx/hooks";
+import { LoopVideo } from "@/components/shared/LoopVideo";
 import { ScoreBadge } from "@/components/shared/ScoreBadge";
 import { heroImages } from "@/config/images";
 import type { HeroData } from "./Hero";
@@ -86,6 +87,11 @@ export function HeroScene({ hero }: { hero: HeroData }) {
               className="hero-scene-img block size-full object-cover select-none"
             />
           </picture>
+          {/* mobile: same crop as the portrait still, so the chips stay on the panel */}
+          <LoopVideo
+            src={heroImages.desktop.video.src}
+            className="hero-scene-img object-[90%_50%] lg:object-center"
+          />
         </motion.div>
 
         {/* live chips glued to the hologram (front layer) */}

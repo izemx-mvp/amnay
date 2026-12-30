@@ -10,8 +10,9 @@ import {
 } from "framer-motion";
 import { ArrowDown, Check } from "lucide-react";
 import { useFinePointer, useLoop } from "@/components/fx/hooks";
+import { LoopVideo } from "@/components/shared/LoopVideo";
 import { Reveal } from "@/components/shared/Reveal";
-import { botImages } from "@/config/images";
+import { fonctionnementImage } from "@/config/images";
 
 type AgentAtWorkProps = {
   line: string;
@@ -78,19 +79,24 @@ export function AgentAtWork({ line, sub, points, cue }: AgentAtWorkProps) {
           aria-hidden
           className="absolute bottom-[12%] left-1/2 h-6 w-[46%] -translate-x-1/2 rounded-[50%] bg-[#00263e]/20 blur-md"
         />
-        <motion.img
-          src={botImages.salut.src}
-          width={botImages.salut.width}
-          height={botImages.salut.height}
-          alt={botImages.salut.alt}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="mask-radial-soft absolute inset-[8%] z-50 size-[84%] select-none"
+        <motion.div
+          className="bot-clip-on-light absolute inset-[8%] z-50 size-[84%] select-none"
           style={fine ? { rotateX, rotateY } : {}}
           animate={reduce ? {} : { y: [0, -10, 0] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        />
+        >
+          <img
+            src={fonctionnementImage.src}
+            width={fonctionnementImage.width}
+            height={fonctionnementImage.height}
+            alt={fonctionnementImage.alt}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="size-full"
+          />
+          <LoopVideo src={fonctionnementImage.video.src} />
+        </motion.div>
         {/* desktop/tablet: the three promises orbit the bot */}
         <ul aria-hidden className="absolute inset-0 hidden sm:block">
           {points.map((p, i) => (

@@ -7,6 +7,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { LoopVideo } from "@/components/shared/LoopVideo";
 import { agentImage, agentKey } from "@/config/images";
 import type { Agent } from "@/content/product";
 import { cn } from "@/lib/utils";
@@ -109,17 +110,20 @@ function RingCard({
       className="absolute top-[52%] left-1/2 -ms-[130px] -mt-[130px] w-[260px] cursor-pointer mix-blend-lighten [perspective:800px] outline-none"
       style={{ x, y, scale, opacity, zIndex, filter: blur }}
     >
-      <motion.img
-        src={img.src}
-        width={img.width}
-        height={img.height}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        className="block w-full"
-        style={{ rotateY }}
-      />
+      <motion.span className="mask-edge-soft relative block w-full" style={{ rotateY }}>
+        <img
+          src={img.src}
+          width={img.width}
+          height={img.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="block w-full"
+        />
+        {/* only the front agent plays; the others stay still */}
+        {img.video && <LoopVideo src={img.video.src} active={isActive} />}
+      </motion.span>
       <span
         className={cn(
           "type-label absolute inset-x-0 -bottom-1 text-center tracking-[0.08em] uppercase transition-opacity duration-300",
